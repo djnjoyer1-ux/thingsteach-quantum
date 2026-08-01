@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<a href="https://www.amazon.com/hz/wishlist/ls/7CLVMYN2D80Y?ref_=wl_share"></a>
-  <title>testests</title>
+  <title>Quantum Quest: The Hilbert Stone</title>
 <style>
   :root{
     --ink:#f7e7b2;
@@ -240,7 +239,288 @@
 </head>
 <body>
 
+<div id="game">
+  <div class="titlebar">
+    <a href="https://www.amazon.com/hz/wishlist/ls/7CLVMYN2D80Y?ref_=wl_share">CLICK MEEEEE</a>
+    <h1>QUANTUM QUEST: THE HILBERT STONE</h1>
+    <div class="stats">
+      <span id="score">Score: 0</span>
+      <span id="lives">Focus: ♥♥♥</span>
+      <span id="level">Chapter 1/8</span>
+    </div>
+  </div>
 
+  <div class="screen">
+    <div class="scene">
+      <div class="stars"></div>
+      <div class="moon"></div>
+      <div class="castle">
+        <div class="tower left"><div class="roof"></div><div class="window"></div></div>
+        <div class="keep"><div class="window"></div></div>
+        <div class="tower right"><div class="roof"></div><div class="window"></div></div>
+      </div>
+      <div class="forest">
+        <div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div>
+      </div>
+      <div class="hero">
+        <div class="hat"></div><div class="head"></div><div class="body"></div>
+        <div class="leg a"></div><div class="leg b"></div>
+      </div>
+      <div class="orb"></div>
+      <div class="character" id="npc"><b>Professor Quarkbeard:</b><br>“The kingdom is collapsing into superposition. Naturally, this is now your problem.”</div>
+    </div>
 
+    <div class="dialogue">
+      <div id="story"></div>
+      <div id="formula"></div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="toolbar">
+        <button onclick="showHint()">ASK QUARKBEARD</button>
+        <button onclick="showJournal()">OPEN JOURNAL</button>
+        <button onclick="restartGame()">RESTART QUEST</button>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="inventory" id="inventory"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    title:"The Gate of Complex Numbers",
+    story:"A gatekeeper made of rotating parentheses blocks the road. To open the gate, evaluate i².",
+    formula:"i² = ?",
+    choices:["1","-1","i","-i"],
+    answer:1,
+    explain:"Correct. The imaginary unit is defined by i² = -1. Complex amplitudes are central to quantum mechanics.",
+    hint:"The symbol i is not a variable here. It is the square root of -1.",
+    item:"Imaginary Key"
+  },
+  {
+    title:"The Vector Bridge",
+    story:"A bridge appears only for normalized states. Which vector is normalized?",
+    formula:"A state |ψ⟩ is normalized when ⟨ψ|ψ⟩ = 1.",
+    choices:["(1, 1)","(1/√2, 1/√2)","(2, 0)","(i, i)"],
+    answer:1,
+    explain:"Yes. |1/√2|² + |1/√2|² = 1/2 + 1/2 = 1.",
+    hint:"Square the magnitudes of the components and add them.",
+    item:"Normalized Rope"
+  },
+  {
+    title:"The Probability Fountain",
+    story:"A fountain offers two exits. The state is |ψ⟩ = (3/5)|0⟩ + (4/5)|1⟩. What is the probability of measuring |1⟩?",
+    formula:"P(1) = |amplitude of |1⟩|²",
+    choices:["4/5","16/25","9/25","1/2"],
+    answer:1,
+    explain:"Exactly. Probabilities are squared magnitudes: |4/5|² = 16/25.",
+    hint:"Do not use the amplitude directly. Apply the Born rule.",
+    item:"Born Rule Flask"
+  },
+  {
+    title:"The Hermitian Mirror",
+    story:"A mirror asks which matrix can represent an observable.",
+    formula:"Observable operators must be Hermitian: A = A†",
+    choices:[
+      "[[0, 1], [1, 0]]",
+      "[[0, 1], [0, 0]]",
+      "[[i, 0], [0, i]]",
+      "[[0, i], [i, 0]]"
+    ],
+    answer:0,
+    explain:"Correct. This is the Pauli X matrix. It equals its conjugate transpose and has real eigenvalues.",
+    hint:"Transpose the matrix and complex-conjugate every entry.",
+    item:"Hermitian Mirror"
+  },
+  {
+    title:"The Eigenvalue Troll",
+    story:"A troll demands an eigenvalue of the Pauli Z operator acting on |0⟩.",
+    formula:"Z = [[1,0],[0,-1]],   |0⟩ = [1,0]ᵀ",
+    choices:["0","1","-1","i"],
+    answer:1,
+    explain:"Right. Z|0⟩ = |0⟩, so |0⟩ is an eigenvector with eigenvalue +1.",
+    hint:"Multiply the matrix by the column vector.",
+    item:"Eigenvalue Coin"
+  },
+  {
+    title:"The Uncertainty Marsh",
+    story:"The path narrows. Which statement correctly gives the position–momentum uncertainty relation?",
+    formula:"Choose the correct inequality.",
+    choices:[
+      "Δx Δp ≥ ℏ/2",
+      "Δx + Δp = ℏ",
+      "Δx Δp = 0",
+      "Δx / Δp ≥ 2ℏ"
+    ],
+    answer:0,
+    explain:"Correct. The standard bound is ΔxΔp ≥ ℏ/2.",
+    hint:"It is a product bound involving reduced Planck's constant.",
+    item:"Uncertainty Compass"
+  },
+  {
+    title:"The Time Evolution Door",
+    story:"A door evolves in time, which seems excessive even for a door. Which equation governs a closed quantum system?",
+    formula:"The time-dependent Schrödinger equation is...",
+    choices:[
+      "iℏ ∂|ψ⟩/∂t = H|ψ⟩",
+      "F = ma",
+      "E = mc²",
+      "∇·E = ρ/ε₀"
+    ],
+    answer:0,
+    explain:"Yes. The Hamiltonian H generates time evolution.",
+    hint:"Look for a first-order time derivative and the Hamiltonian.",
+    item:"Hamiltonian Gear"
+  },
+  {
+    title:"The Hilbert Stone",
+    story:"At the top of the tower, the Hilbert Stone asks one final question. For a two-state system, if H|E⟩ = E|E⟩, what does E represent?",
+    formula:"H|E⟩ = E|E⟩",
+    choices:[
+      "The probability amplitude",
+      "The energy eigenvalue",
+      "The normalization constant",
+      "The spatial coordinate"
+    ],
+    answer:1,
+    explain:"Victory. E is the energy eigenvalue associated with eigenstate |E⟩.",
+    hint:"The Hamiltonian is the energy operator.",
+    item:"Hilbert Stone"
+  }
+];
+
+let index = 0;
+let score = 0;
+let lives = 3;
+let inventory = [];
+let locked = false;
+
+const story = document.getElementById("story");
+const formula = document.getElementById("formula");
+const choices = document.getElementById("choices");
+const feedback = document.getElementById("feedback");
+const scoreEl = document.getElementById("score");
+const livesEl = document.getElementById("lives");
+const levelEl = document.getElementById("level");
+const bar = document.getElementById("bar");
+const inventoryEl = document.getElementById("inventory");
+const npc = document.getElementById("npc");
+
+function render(){
+  locked = false;
+  feedback.innerHTML = "";
+  const q = questions[index];
+  story.innerHTML = "<b>" + q.title + "</b><br>" + q.story;
+  formula.textContent = q.formula;
+  choices.innerHTML = "";
+  q.choices.forEach((text,i)=>{
+    const btn = document.createElement("button");
+    btn.textContent = (i+1) + ". " + text;
+    btn.onclick = ()=>answer(i);
+    choices.appendChild(btn);
+  });
+  scoreEl.textContent = "Score: " + score;
+  livesEl.textContent = "Focus: " + "♥".repeat(lives) + "♡".repeat(3-lives);
+  levelEl.textContent = "Chapter " + (index+1) + "/" + questions.length;
+  bar.style.width = (index/questions.length*100) + "%";
+  updateInventory();
+  npc.innerHTML = "<b>Professor Quarkbeard:</b><br>“Think carefully. Quantum mathematics punishes confidence more often than ignorance.”";
+}
+
+function answer(choice){
+  if(locked) return;
+  locked = true;
+  const q = questions[index];
+  const buttons = [...choices.querySelectorAll("button")];
+  buttons.forEach(b=>b.disabled=true);
+
+  if(choice === q.answer){
+    score += 100;
+    inventory.push(q.item);
+    feedback.innerHTML = '<span class="good">✓ ' + q.explain + '</span>';
+    buttons[choice].style.background = "#286446";
+    npc.innerHTML = "<b>Professor Quarkbeard:</b><br>“Astounding. You have defeated basic linear algebra.”";
+    setTimeout(nextQuestion, 1600);
+  } else {
+    lives--;
+    score = Math.max(0, score-25);
+    buttons[choice].style.background = "#6b2f3a";
+    buttons[q.answer].style.background = "#286446";
+    feedback.innerHTML = '<span class="bad">✗ Not quite.</span> <span class="hint">' + q.explain + '</span>';
+    npc.innerHTML = "<b>Professor Quarkbeard:</b><br>“A noble error. Also an incorrect one.”";
+    if(lives <= 0){
+      setTimeout(gameOver, 1800);
+    } else {
+      setTimeout(nextQuestion, 2200);
+    }
+  }
+  scoreEl.textContent = "Score: " + score;
+  livesEl.textContent = "Focus: " + "♥".repeat(lives) + "♡".repeat(3-lives);
+}
+
+function nextQuestion(){
+  index++;
+  if(index >= questions.length) return victory();
+  render();
+}
+
+function showHint(){
+  if(index >= questions.length) return;
+  feedback.innerHTML = '<span class="hint">Quarkbeard whispers: ' + questions[index].hint + '</span>';
+  score = Math.max(0, score-10);
+  scoreEl.textContent = "Score: " + score;
+}
+
+function showJournal(){
+  const notes = [
+    "1. Complex amplitudes use i, where i² = -1.",
+    "2. Normalize states so the sum of squared magnitudes equals 1.",
+    "3. Measurement probability = |amplitude|².",
+    "4. Observables are Hermitian operators.",
+    "5. Eigenvalue equation: A|a⟩ = a|a⟩.",
+    "6. Uncertainty: ΔxΔp ≥ ℏ/2.",
+    "7. Time evolution: iℏ∂|ψ⟩/∂t = H|ψ⟩."
+  ];
+  alert("QUANTUM JOURNAL\n\n" + notes.join("\n\n"));
+}
+
+function updateInventory(){
+  inventoryEl.innerHTML = inventory.length
+    ? inventory.map(i=>'<span class="item">◆ '+i+'</span>').join("")
+    : '<span class="small">Inventory: suspiciously empty</span>';
+}
+
+function victory(){
+  bar.style.width = "100%";
+  story.innerHTML = '<div class="ending"><h2>THE KINGDOM IS OBSERVED!</h2><p>You recovered the Hilbert Stone and collapsed the royal catastrophe into a favorable outcome.</p><p><b>Final score: '+score+'</b></p><p>You now understand the core mathematical language of quantum mechanics: complex numbers, vectors, normalization, probabilities, operators, eigenvalues, uncertainty, and Schrödinger evolution.</p></div>';
+  formula.textContent = "Achievement unlocked: Apprentice of Hilbert Space";
+  choices.innerHTML = '<button onclick="restartGame()">PLAY AGAIN</button>';
+  feedback.innerHTML = "";
+  npc.innerHTML = "<b>Professor Quarkbeard:</b><br>“You survived. Statistically, I had concerns.”";
+}
+
+function gameOver(){
+  story.innerHTML = '<div class="ending"><h2>YOUR WAVEFUNCTION DECOHERED</h2><p>The kingdom remains in a deeply inconvenient superposition.</p><p>Review the journal and try again.</p></div>';
+  formula.textContent = "No adventurer was harmed. Your score was merely measured.";
+  choices.innerHTML = '<button onclick="restartGame()">RESTORE WAVEFUNCTION</button>';
+  feedback.innerHTML = "";
+  bar.style.width = (index/questions.length*100) + "%";
+}
+
+function restartGame(){
+  index = 0; score = 0; lives = 3; inventory = [];
+  render();
+}
+
+document.addEventListener("keydown", e=>{
+  const n = parseInt(e.key,10);
+  if(n>=1 && n<=4){
+    const btn = choices.querySelectorAll("button")[n-1];
+    if(btn && !btn.disabled) btn.click();
+  }
+});
+render();
+</script>
 </body>
 </html>
