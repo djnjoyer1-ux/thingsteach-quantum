@@ -1,409 +1,114 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Modeldle — Guess the AI Model</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Media Tools Ranking</title>
+
 <style>
-  :root{
-    --bg:#f7f7f2; --ink:#151515; --muted:#74746d; --line:#d9d9d1;
-    --tile:#ffffff; --correct:#6aaa64; --near:#c9b458; --wrong:#787c7e;
-    --shadow:0 12px 35px rgba(0,0,0,.08);
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  button,input,select,textarea{font:inherit}
-  header{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:sticky;top:0;background:rgba(247,247,242,.94);backdrop-filter:blur(12px);z-index:5}
-  .header-inner{width:min(1120px,94vw);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-  h1{font-family:Georgia,serif;letter-spacing:.02em;margin:0;font-size:29px}
-  .brand-note{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px;text-align:center}
-  .icon-row{display:flex;gap:8px;justify-content:flex-end}
-  .icon-btn{width:38px;height:38px;border:1px solid var(--line);background:white;border-radius:50%;cursor:pointer;font-weight:800}
-  main{width:min(1120px,94vw);margin:28px auto 60px}
-  .intro{text-align:center;max-width:720px;margin:0 auto 24px}
-  .intro h2{font-size:25px;margin:0 0 8px}.intro p{color:var(--muted);margin:0;line-height:1.5}
-  .stats{display:flex;justify-content:center;gap:24px;margin:18px 0}
-  .stat{text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
-  .locked{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:42px;margin:12px 0 20px}
-  .lock{padding:8px 11px;border:1px dashed var(--line);border-radius:999px;color:var(--muted);font-size:12px;background:rgba(255,255,255,.55)}
-  .lock.revealed{background:var(--correct);border-color:var(--correct);color:white;font-weight:700}
-  .guessbar{max-width:720px;margin:0 auto 22px;display:flex;gap:8px}
-  .guessbar select{flex:1;padding:14px 15px;border:2px solid var(--ink);border-radius:7px;background:white;outline:none;cursor:pointer}
-  .timer{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px auto 18px;font-weight:850;font-size:18px}
-  .timer span{font-variant-numeric:tabular-nums}
-  .primary{padding:0 22px;border:0;border-radius:7px;background:var(--ink);color:white;font-weight:800;cursor:pointer}
-  .primary:disabled{opacity:.35;cursor:not-allowed}
-  .suggestions{max-width:720px;margin:-18px auto 18px;background:white;border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow);overflow:hidden;display:none}
-  .suggestions button{display:block;width:100%;padding:11px 14px;border:0;border-bottom:1px solid #eee;background:white;text-align:left;cursor:pointer}
-  .suggestions button:hover{background:#f0f0eb}
-  .board-wrap{overflow-x:auto;padding-bottom:10px}
-  .board{min-width:900px}
-  .row{display:grid;grid-template-columns:1.45fr 1fr .85fr .75fr 1.1fr .9fr .85fr;gap:6px;margin-bottom:6px}
-  .head div{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.11em;padding:0 8px 5px;text-align:center}
-  .tile{min-height:68px;border:2px solid var(--line);background:var(--tile);border-radius:5px;padding:9px 7px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.15;position:relative}
-  .tile small{display:block;font-size:10px;font-weight:600;opacity:.85;margin-top:4px}
-  .tile.correct,.tile.near,.tile.wrong{color:white;border-color:transparent;animation:flip .45s ease both}
-  .tile.correct{background:var(--correct)}.tile.near{background:var(--near)}.tile.wrong{background:var(--wrong)}
-  @keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
-  .message{text-align:center;min-height:28px;margin:12px 0;font-weight:700}
-  .share{display:none;margin:18px auto 0;padding:12px 18px;border:0;border-radius:7px;background:var(--correct);color:white;font-weight:800;cursor:pointer}
-  .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px}
-  dialog{border:0;border-radius:12px;box-shadow:var(--shadow);width:min(760px,92vw);max-height:86vh;padding:0}
-  dialog::backdrop{background:rgba(0,0,0,.42)}
-  .modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
-  .modal-head h3{margin:0;font-size:20px}.close{border:0;background:transparent;font-size:24px;cursor:pointer}
-  .modal-body{padding:20px;line-height:1.55;overflow:auto}
-  .modal-body h4{margin:22px 0 6px}.modal-body a{color:inherit;font-weight:750}
-  textarea{width:100%;min-height:330px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;padding:12px;border:1px solid var(--line);border-radius:7px}
-  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .secondary{padding:10px 13px;border:1px solid var(--line);background:white;border-radius:7px;cursor:pointer;font-weight:700}
-  .legend{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.legend span{padding:6px 9px;color:white;border-radius:4px;font-size:12px;font-weight:700}
-  .toast{position:fixed;left:50%;top:78px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 14px;border-radius:6px;z-index:20;opacity:0;pointer-events:none;transition:.2s}
-  .toast.show{opacity:1}
-  @media(max-width:650px){h1{font-size:24px}.guessbar{flex-direction:column}.primary{height:48px}.stats{gap:15px}.intro h2{font-size:21px}}
-.support-btn{
-    display:inline-block;
-    margin-top:10px;
-    padding:12px 22px;
-    border-radius:999px;
-    text-decoration:none;
-    background:#151515;
-    color:#fff;
-    font-weight:700;
-    transition:.2s;
-}
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #121212;
+        color: #fff;
+    }
 
-.support-btn:hover{
-    transform:translateY(-1px);
-    opacity:.92;
-}
+    h1 {
+        text-align: center;
+        padding: 25px;
+        margin: 0;
+        background: #1e1e1e;
+    }
 
-.smallprint{
-    margin-top:12px;
-    font-size:12px;
-    color:#777;
-}
+    .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .rank {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: #222;
+        margin: 10px 0;
+        padding: 15px;
+        border-radius: 10px;
+        transition: .2s;
+    }
+
+    .rank:hover {
+        transform: scale(1.02);
+        background: #2c2c2c;
+    }
+
+    .number {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #4CAF50;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .name {
+        font-size: 20px;
+    }
+
+    .category {
+        color: #aaa;
+        font-size: 14px;
+        margin-top: 4px;
+    }
+
+    .legend {
+        margin-top: 40px;
+        color: #aaa;
+        text-align: center;
+    }
 </style>
 </head>
 <body>
-<header>
-  <div class="header-inner">
-    <div></div>
-    <div><h1>MODELDLE</h1><div class="brand-note">daily AI model puzzle</div></div>
-    <div class="icon-row">
-      <button class="icon-btn" id="guideBtn" title="Model guide">?</button>
-      <button class="icon-btn" id="editBtn" title="Update model list">⚙</button>
-    </div>
-  </div>
-</header>
 
-<main>
-  <section class="intro">
-    <h2>Guess today’s AI model</h2>
-    <p>You get six tries against the clock. Pick from the full model list. Exact facts turn green, close numbers and dates turn gold, and correct clues stay locked.</p>
-  </section>
+<h1>AI Media Tools Ranking</h1>
 
-  <section class="stats">
-    <div class="stat"><b id="played">0</b><span>Played</span></div>
-    <div class="stat"><b id="winPct">0%</b><span>Win rate</span></div>
-    <div class="stat"><b id="streak">0</b><span>Streak</span></div>
-    <div class="stat"><b id="best">0</b><span>Best</span></div>
-  </section>
+<div class="container">
 
-  <div class="locked" id="locked"></div>
+    <div class="rank"><div class="number">1</div><div><div class="name">Image - ChatGPT</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">2</div><div><div class="name">Image - Midjourney</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">3</div><div><div class="name">Image - FLUX</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">4</div><div><div class="name">Image - Google Gemini</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">5</div><div><div class="name">Image - Adobe Firefly</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">6</div><div><div class="name">Image - Leonardo.ai</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">7</div><div><div class="name">Image - Microsoft Copilot</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">8</div><div><div class="name">Image - DALL·E 3</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">9</div><div><div class="name">Image - Meta AI</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">10</div><div><div class="name">Image - CivitAI</div><div class="category">Image Models</div></div></div>
+    <div class="rank"><div class="number">11</div><div><div class="name">Image - Stable Diffusion</div><div class="category">Open Source</div></div></div>
+    <div class="rank"><div class="number">12</div><div><div class="name">Image - Bing Image Creator</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">13</div><div><div class="name">Image - NightCafe</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">14</div><div><div class="name">Image - StarryAI</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">15</div><div><div class="name">Image - Qwen</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">16</div><div><div class="name">Image - Wan</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">17</div><div><div class="name">Image - NOWai</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">18</div><div><div class="name">Image - VQGAN+CLIP</div><div class="category">Classic Model</div></div></div>
+    <div class="rank"><div class="number">19</div><div><div class="name">Image - SoraAI</div><div class="category">Experimental</div></div></div>
+    <div class="rank"><div class="number">20</div><div><div class="name">Image - Other</div><div class="category">Unlisted Models</div></div></div>
 
-  <div class="timer">TIME <span id="timer">00:00</span></div>
+    <div class="rank"><div class="number">21</div><div><div class="name">Video</div><div class="category">Media Category</div></div></div>
+    <div class="rank"><div class="number">22</div><div><div class="name">Music</div><div class="category">Media Category</div></div></div>
+    <div class="rank"><div class="number">23</div><div><div class="name">Text</div><div class="category">Media Category</div></div></div>
+    <div class="rank"><div class="number">24</div><div><div class="name">Politics ⚖️</div><div class="category">Discussion Category</div></div></div>
 
-  <div class="guessbar">
-    <select id="guessSelect" aria-label="Choose an AI model">
-      <option value="">Choose a model…</option>
-    </select>
-    <button class="primary" id="guessBtn">GUESS</button>
-  </div>
+</div>
 
-  <div class="board-wrap">
-    <div class="board" id="board">
-      <div class="row head">
-        <div>Model</div><div>Maker</div><div>Released</div><div>Parameters</div><div>Architecture</div><div>Modality</div><div>Access</div>
-      </div>
-    </div>
-  </div>
+<div class="legend">
+    This is a sample ranking. Edit the order to match your own preferences or evaluation criteria.
+</div>
 
-  <div class="message" id="message"></div>
-  <button class="share" id="shareBtn">SHARE RESULT</button>
-  <div class="footer">A lightweight browser game. Your list and results stay in local storage.</div>
-<footer class="footer">
-  <p>
-    If you enjoyed Modeldle and would like to help support development,
-    you can contribute by purchasing an item from my Amazon wishlist.
-  </p>
-
-  <a
-    href="https://www.amazon.com/hz/wishlist/ls/7CLVMYN2D80Y?ref_=wl_share"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="support-btn">
-    ☕ Support Modeldle
-  </a>
-
-  <div class="smallprint">
-    Always free • No ads • No tracking • Thanks for playing.
-  </div>
-</footer>
-</main>
-
-<dialog id="guideDialog">
-  <div class="modal-head"><h3>How to play + model guide</h3><button class="close" data-close="guideDialog">×</button></div>
-  <div class="modal-body">
-    <p>Choose a model. Each attribute is compared with the mystery model.</p>
-    <div class="legend">
-      <span style="background:var(--correct)">Exact</span>
-      <span style="background:var(--near)">Close</span>
-      <span style="background:var(--wrong)">Different</span>
-    </div>
-    <p>For release date and parameter count, <b>↑</b> means the mystery model is newer/larger; <b>↓</b> means older/smaller. “Close” means within roughly one year or 35% of the target parameter count.</p>
-    <h4>What the columns mean</h4>
-    <p><b>Parameters</b> are learned weights. <b>Architecture</b> describes the broad model design, such as dense Transformer or mixture-of-experts. <b>Modality</b> describes the kinds of input/output involved. <b>Access</b> distinguishes downloadable/open-weight models from proprietary APIs.</p>
-    <h4>Starting references</h4>
-    <p>
-      <a href="https://huggingface.co/docs/transformers/model_summary" target="_blank" rel="noreferrer">Hugging Face: model architecture summary</a><br>
-      <a href="https://mistral.ai/news/announcing-mistral-7b/" target="_blank" rel="noreferrer">Mistral 7B announcement</a><br>
-      <a href="https://www.microsoft.com/en-us/research/publication/phi-3-technical-report-a-highly-capable-language-model-locally-on-your-phone/" target="_blank" rel="noreferrer">Microsoft Phi-3 technical report</a><br>
-      <a href="https://ai.google.dev/gemma/docs/releases" target="_blank" rel="noreferrer">Google Gemma releases</a><br>
-      <a href="https://huggingface.co/meta-llama/Meta-Llama-3-8B" target="_blank" rel="noreferrer">Meta Llama 3 model card</a>
-    </p>
-    <p><b>Note:</b> Parameter counts and architecture details for proprietary models are often undisclosed. This starter set favors models with public specifications.</p>
-  </div>
-</dialog>
-
-<dialog id="editDialog">
-  <div class="modal-head"><h3>Update model list</h3><button class="close" data-close="editDialog">×</button></div>
-  <div class="modal-body">
-    <p>Edit the JSON below. Keep model names unique. The daily answer is selected deterministically from this list, so changing the list changes the puzzle.</p>
-    <textarea id="dataEditor" spellcheck="false"></textarea>
-    <div class="actions">
-      <button class="primary" id="saveData" style="height:42px">SAVE LIST</button>
-      <button class="secondary" id="exportData">EXPORT JSON</button>
-      <button class="secondary" id="importData">IMPORT JSON</button>
-      <button class="secondary" id="resetData">RESET STARTER LIST</button>
-      <input type="file" id="fileInput" accept=".json,application/json" hidden>
-    </div>
-  </div>
-</dialog>
-<div class="toast" id="toast"></div>
-
-<script>
-const STARTER_MODELS = [
-  {name:"Mistral 7B", company:"Mistral AI", release:"2023-09-27", params:7.3, architecture:"Dense Transformer", modality:"Text", access:"Open-weight"},
-  {name:"Mixtral 8x7B", company:"Mistral AI", release:"2023-12-11", params:46.7, architecture:"Mixture-of-Experts", modality:"Text", access:"Open-weight"},
-  {name:"Gemma 7B", company:"Google", release:"2024-02-21", params:7, architecture:"Dense Transformer", modality:"Text", access:"Open-weight"},
-  {name:"Llama 3 8B", company:"Meta", release:"2024-04-18", params:8, architecture:"Dense Transformer", modality:"Text", access:"Open-weight"},
-  {name:"Phi-3 Mini", company:"Microsoft", release:"2024-04-23", params:3.8, architecture:"Dense Transformer", modality:"Text", access:"Open-weight"},
-  {name:"Gemma 2 9B", company:"Google", release:"2024-06-27", params:9, architecture:"Dense Transformer", modality:"Text", access:"Open-weight"},
-  {name:"Llama 3.1 70B", company:"Meta", release:"2024-07-23", params:70, architecture:"Dense Transformer", modality:"Text", access:"Open-weight"},
-  {name:"Qwen2.5 7B", company:"Alibaba", release:"2024-09-19", params:7, architecture:"Dense Transformer", modality:"Text", access:"Open-weight"},
-  {name:"DeepSeek-V3", company:"DeepSeek", release:"2024-12-26", params:671, architecture:"Mixture-of-Experts", modality:"Text", access:"Open-weight"},
-  {name:"DeepSeek-R1", company:"DeepSeek", release:"2025-01-20", params:671, architecture:"Mixture-of-Experts", modality:"Reasoning text", access:"Open-weight"}
-];
-
-const $ = s => document.querySelector(s);
-let models = loadModels();
-let state = null;
-let timerInterval = null;
-const MAX_GUESSES = 6;
-
-function loadModels(){
-  try{
-    const x = JSON.parse(localStorage.getItem("modeldle-models"));
-    return Array.isArray(x) && x.length >= 2 ? x : structuredClone(STARTER_MODELS);
-  }catch{return structuredClone(STARTER_MODELS)}
-}
-function dateKey(d=new Date()){ return d.toLocaleDateString("en-CA"); }
-function hash(str){
-  let h=2166136261;
-  for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
-  return h>>>0;
-}
-function targetForToday(){ return models[hash(dateKey()) % models.length]; }
-function storageKey(){ return "modeldle-day-"+dateKey()+"-"+hash(JSON.stringify(models)); }
-function loadState(){
-  const saved=localStorage.getItem(storageKey());
-  state=saved?JSON.parse(saved):{
-    guesses:[],
-    won:false,
-    finished:false,
-    startedAt:Date.now(),
-    elapsedMs:0
-  };
-  if(!state.startedAt) state.startedAt=Date.now();
-  if(typeof state.elapsedMs!=="number") state.elapsedMs=0;
-}
-function saveState(){ localStorage.setItem(storageKey(),JSON.stringify(state)); }
-function elapsedTime(){
-  return state.finished ? state.elapsedMs : state.elapsedMs + (Date.now()-state.startedAt);
-}
-function formatTime(ms){
-  const total=Math.max(0,Math.floor(ms/1000));
-  const mins=Math.floor(total/60);
-  const secs=total%60;
-  return String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0");
-}
-function updateTimer(){
-  $("#timer").textContent=formatTime(elapsedTime());
-}
-function startTimer(){
-  clearInterval(timerInterval);
-  updateTimer();
-  if(!state.finished) timerInterval=setInterval(updateTimer,250);
-}
-function stopTimer(){
-  if(state.finished && state.startedAt){
-    state.elapsedMs += Date.now()-state.startedAt;
-    state.startedAt=null;
-    saveState();
-  }
-  clearInterval(timerInterval);
-  updateTimer();
-}
-function fmtDate(s){return new Date(s+"T12:00:00").toLocaleDateString(undefined,{month:"short",year:"numeric"})}
-function fmtParams(n){return n>=1000?(n/1000).toFixed(1)+"T":n+"B"}
-function days(a,b){return Math.abs(new Date(a)-new Date(b))/86400000}
-function evaluate(g,t){
-  const releaseExact=g.release===t.release;
-  const releaseNear=!releaseExact && days(g.release,t.release)<=366;
-  const pRatio=Math.abs(g.params-t.params)/Math.max(t.params,.1);
-  return {
-    name:g.name===t.name?"correct":"wrong",
-    company:g.company===t.company?"correct":"wrong",
-    release:releaseExact?"correct":releaseNear?"near":"wrong",
-    params:g.params===t.params?"correct":pRatio<=.35?"near":"wrong",
-    architecture:g.architecture===t.architecture?"correct":"wrong",
-    modality:g.modality===t.modality?"correct":"wrong",
-    access:g.access===t.access?"correct":"wrong"
-  };
-}
-function arrow(a,b){return a===b?"":a<b?" ↑":" ↓"}
-function render(){
-  const board=$("#board"); board.querySelectorAll(".guess-row,.empty-row").forEach(x=>x.remove());
-  const target=targetForToday();
-  state.guesses.forEach((name,i)=>{
-    const g=models.find(m=>m.name===name); if(!g)return;
-    const e=evaluate(g,target);
-    const row=document.createElement("div");row.className="row guess-row";
-    const vals=[
-      [g.name,e.name,""],
-      [g.company,e.company,""],
-      [fmtDate(g.release),e.release,arrow(new Date(g.release),new Date(target.release))],
-      [fmtParams(g.params),e.params,arrow(g.params,target.params)],
-      [g.architecture,e.architecture,""],
-      [g.modality,e.modality,""],
-      [g.access,e.access,""]
-    ];
-    vals.forEach((v,j)=>{
-      const d=document.createElement("div");d.className="tile "+v[1];d.style.animationDelay=(j*.07)+"s";d.innerHTML=v[0]+(v[2]?`<small>${v[2]}</small>`:"");row.appendChild(d);
-    });board.appendChild(row);
-  });
-  for(let i=state.guesses.length;i<MAX_GUESSES;i++){
-    const row=document.createElement("div");row.className="row empty-row";
-    for(let j=0;j<7;j++){const d=document.createElement("div");d.className="tile";row.appendChild(d)}
-    board.appendChild(row);
-  }
-  renderLocks();
-  populateModelSelect();
-  $("#guessBtn").disabled=state.finished;
-  $("#guessSelect").disabled=state.finished;
-  $("#shareBtn").style.display=state.finished?"block":"none";
-  if(state.won) $("#message").textContent=`Solved in ${state.guesses.length}/${MAX_GUESSES}!`;
-  else if(state.finished) $("#message").textContent=`The model was ${target.name}.`;
-  else $("#message").textContent=`${MAX_GUESSES-state.guesses.length} guesses remaining`;
-  renderStats();
-}
-function renderLocks(){
-  const holder=$("#locked"), t=targetForToday();holder.innerHTML="";
-  const attrs=[["Maker","company"],["Release","release"],["Parameters","params"],["Architecture","architecture"],["Modality","modality"],["Access","access"]];
-  const exact=new Set();
-  state.guesses.forEach(n=>{const g=models.find(m=>m.name===n);if(!g)return;const e=evaluate(g,t);Object.keys(e).forEach(k=>{if(e[k]==="correct")exact.add(k)})});
-  attrs.forEach(([label,key])=>{
-    const d=document.createElement("div");d.className="lock"+(exact.has(key)?" revealed":"");
-    let value=t[key];if(key==="release")value=fmtDate(value);if(key==="params")value=fmtParams(value);
-    d.textContent=exact.has(key)?`${label}: ${value}`:`${label}: ?`;holder.appendChild(d);
-  });
-}
-function makeGuess(name){
-  if(state.finished)return;
-  const match=models.find(m=>m.name===name);
-  if(!match){toast("Choose a model from the list.");return}
-  if(state.guesses.includes(match.name)){toast("You already guessed that model.");return}
-  state.guesses.push(match.name);
-  if(match.name===targetForToday().name){
-    state.won=true;
-    state.finished=true;
-    updateStats(true);
-    stopTimer();
-  } else if(state.guesses.length>=MAX_GUESSES){
-    state.finished=true;
-    updateStats(false);
-    stopTimer();
-  }
-  saveState();
-  $("#guessSelect").value="";
-  render();
-}
-function populateModelSelect(){
-  const select=$("#guessSelect");
-  const current=select.value;
-  select.innerHTML='<option value="">Choose a model…</option>';
-  models
-    .slice()
-    .sort((a,b)=>a.name.localeCompare(b.name))
-    .forEach(m=>{
-      const option=document.createElement("option");
-      option.value=m.name;
-      option.textContent=`${m.name} — ${m.company}`;
-      option.disabled=state.guesses.includes(m.name);
-      select.appendChild(option);
-    });
-  if([...select.options].some(o=>o.value===current && !o.disabled)) select.value=current;
-}
-function getStats(){try{return JSON.parse(localStorage.getItem("modeldle-stats"))||{played:0,wins:0,streak:0,best:0,last:null}}catch{return{played:0,wins:0,streak:0,best:0,last:null}}}
-function updateStats(won){
-  const s=getStats();if(s.last===dateKey())return;
-  s.played++;if(won){s.wins++;s.streak++;s.best=Math.max(s.best,s.streak)}else{s.streak=0}
-  s.last=dateKey();localStorage.setItem("modeldle-stats",JSON.stringify(s));
-}
-function renderStats(){const s=getStats();$("#played").textContent=s.played;$("#winPct").textContent=s.played?Math.round(s.wins/s.played*100)+"%":"0%";$("#streak").textContent=s.streak;$("#best").textContent=s.best}
-function resultText(){
-  const t=targetForToday();let out=`Modeldle ${dateKey()} ${state.won?state.guesses.length:"X"}/${MAX_GUESSES}\n`;
-  state.guesses.forEach(n=>{const g=models.find(m=>m.name===n),e=evaluate(g,t);out+=["name","company","release","params","architecture","modality","access"].map(k=>e[k]==="correct"?"🟩":e[k]==="near"?"🟨":"⬛").join("")+"\n"});
-  return out;
-}
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1700)}
-function validate(list){
-  if(!Array.isArray(list)||list.length<2)throw Error("Use an array with at least two models.");
-  const req=["name","company","release","params","architecture","modality","access"];
-  list.forEach((m,i)=>req.forEach(k=>{if(m[k]===undefined||m[k]==="")throw Error(`Item ${i+1} is missing ${k}.`)}));
-  if(new Set(list.map(m=>m.name)).size!==list.length)throw Error("Model names must be unique.");
-}
-
-$("#guessBtn").onclick=()=>makeGuess($("#guessSelect").value);
-$("#guessSelect").addEventListener("keydown",e=>{if(e.key==="Enter")makeGuess(e.target.value)});
-$("#guideBtn").onclick=()=>$("#guideDialog").showModal();
-$("#editBtn").onclick=()=>{$("#dataEditor").value=JSON.stringify(models,null,2);$("#editDialog").showModal()};
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$("#"+b.dataset.close).close());
-$("#saveData").onclick=()=>{
-  try{const list=JSON.parse($("#dataEditor").value);validate(list);models=list;localStorage.setItem("modeldle-models",JSON.stringify(models));loadState();render();$("#editDialog").close();toast("Model list saved.")}
-  catch(e){toast(e.message)}
-};
-$("#resetData").onclick=()=>{$("#dataEditor").value=JSON.stringify(STARTER_MODELS,null,2)};
-$("#exportData").onclick=()=>{
-  const blob=new Blob([JSON.stringify(JSON.parse($("#dataEditor").value),null,2)],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="modeldle-models.json";a.click();URL.revokeObjectURL(a.href);
-};
-$("#importData").onclick=()=>$("#fileInput").click();
-$("#fileInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#dataEditor").value=r.result};r.readAsText(f)};
-$("#shareBtn").onclick=async()=>{const text=resultText();try{await navigator.clipboard.writeText(text);toast("Result copied.")}catch{prompt("Copy your result:",text)}};
-
-loadState();render();startTimer();
-</script>
 </body>
 </html>
