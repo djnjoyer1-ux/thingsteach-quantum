@@ -1,114 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Media Tools Ranking</title>
-
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Review — Independent AI Reviews, Benchmarks & Buying Guides</title>
+<meta name="description" content="Independent reviews, comparisons, benchmarks, and buying guides for AI models, apps, agents, and creative tools." />
 <style>
-    body {
-        margin: 0;
-        font-family: Arial, Helvetica, sans-serif;
-        background: #121212;
-        color: #fff;
-    }
-
-    h1 {
-        text-align: center;
-        padding: 25px;
-        margin: 0;
-        background: #1e1e1e;
-    }
-
-    .container {
-        max-width: 900px;
-        margin: auto;
-        padding: 20px;
-    }
-
-    .rank {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        background: #222;
-        margin: 10px 0;
-        padding: 15px;
-        border-radius: 10px;
-        transition: .2s;
-    }
-
-    .rank:hover {
-        transform: scale(1.02);
-        background: #2c2c2c;
-    }
-
-    .number {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        background: #4CAF50;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-weight: bold;
-        font-size: 20px;
-        flex-shrink: 0;
-    }
-
-    .name {
-        font-size: 20px;
-    }
-
-    .category {
-        color: #aaa;
-        font-size: 14px;
-        margin-top: 4px;
-    }
-
-    .legend {
-        margin-top: 40px;
-        color: #aaa;
-        text-align: center;
-    }
+:root{
+  --bg:#0b0d10; --panel:#11151a; --panel2:#171c22; --text:#f5f7fa;
+  --muted:#9aa6b2; --line:#26303a; --accent:#66e3b4; --accent2:#85a7ff;
+  --warn:#ffd166; --good:#79e29d; --bad:#ff7b86; --max:1180px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none}.wrap{max-width:var(--max);margin:auto;padding:0 24px}
+.top{border-bottom:1px solid var(--line);background:rgba(11,13,16,.96);position:sticky;top:0;z-index:20}
+.nav{height:68px;display:flex;align-items:center;gap:26px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.04em}.logo span{color:var(--accent)}
+.navlinks{display:flex;gap:22px;color:#c7d0d9;font-size:14px;flex:1}.navlinks a:hover{color:white}
+.search{border:1px solid var(--line);padding:9px 13px;border-radius:999px;color:var(--muted);font-size:13px}
+.hero{padding:44px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero-grid{display:grid;grid-template-columns:1.55fr .75fr;gap:34px;margin-top:12px}
+.feature{background:linear-gradient(135deg,#18202a,#101419);border:1px solid var(--line);border-radius:20px;padding:34px;min-height:370px;display:flex;flex-direction:column;justify-content:flex-end}
+.feature h1{font-size:48px;line-height:1.02;letter-spacing:-.045em;margin:12px 0;max-width:800px}
+.feature p{color:#bcc6cf;max-width:720px;font-size:17px}
+.meta{display:flex;gap:15px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.scorebox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.score{font-size:74px;font-weight:900;letter-spacing:-.07em;line-height:1;color:var(--accent)}
+.score small{font-size:20px;color:var(--muted)}
+.scorebox h3{margin:14px 0 10px}.scorebox p{color:var(--muted)}
+.bar{height:7px;background:#202832;border-radius:10px;margin:10px 0 16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:10px}
+.section{padding:42px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.section h2{font-size:29px;letter-spacing:-.035em;margin:0}.section-head a{font-size:13px;color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:220px;display:flex;flex-direction:column}
+.badge{display:inline-flex;align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:11px;color:#cbd4dc}
+.card h3{font-size:21px;letter-spacing:-.025em;margin:15px 0 8px}.card p{color:var(--muted);font-size:14px;flex:1}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px}.mini-score{font-weight:900;color:var(--accent);font-size:22px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:28px}
+.table{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.row{display:grid;grid-template-columns:1.5fr .6fr .6fr .8fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}.row:last-child{border-bottom:0}.row.head{color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.08em}
+.rank{color:var(--accent);font-weight:800}
+.guide{background:linear-gradient(180deg,#151c24,#101418);border:1px solid var(--line);border-radius:16px;padding:28px}
+.guide h3{font-size:27px;margin:4px 0 10px}.guide p{color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:#07110d;font-weight:800;padding:11px 16px;border-radius:10px;margin-top:12px}
+.categories{display:flex;flex-wrap:wrap;gap:10px}.pill{background:var(--panel);border:1px solid var(--line);padding:12px 15px;border-radius:999px;color:#d8e0e7;font-size:14px}
+.news{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0e1216;padding:38px 0}.newsbox{display:flex;justify-content:space-between;gap:30px;align-items:center}.news h2{margin:0 0 6px}.news p{color:var(--muted);margin:0}.email{display:flex;gap:8px}.email input{background:#11161b;border:1px solid var(--line);color:white;padding:12px 14px;border-radius:10px;min-width:260px}.email button{background:var(--accent2);border:0;padding:12px 16px;border-radius:10px;font-weight:800}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.note{font-size:12px;color:#74808c;margin-top:9px}
+@media(max-width:850px){
+  .navlinks{display:none}.hero-grid,.split{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.feature h1{font-size:38px}.newsbox{display:block}.email{margin-top:18px}.row{grid-template-columns:1.4fr .6fr .6fr}.row div:last-child{display:none}
+}
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#">AI<span>Review</span></a>
+    <nav class="navlinks">
+      <a href="#">Reviews</a><a href="#">Best AI</a><a href="#">Benchmarks</a><a href="#">Compare</a><a href="#">How We Test</a>
+    </nav>
+    <div class="search">⌕ Search tools & models</div>
+  </div>
+</header>
 
-<h1>AI Media Tools Ranking</h1>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Editor's Choice · August 2026</div>
+    <div class="hero-grid">
+      <article class="feature">
+        <div class="meta"><span>AI Assistant Review</span><span>18 min read</span><span>Tested for 30 days</span></div>
+        <h1>Nova Pro review: the smartest all-round AI assistant we tested</h1>
+        <p>Excellent reasoning, polished multimodal tools, and reliable everyday performance make Nova Pro our current benchmark — though power users will notice a few frustrating limits.</p>
+        <div class="meta"><span>By AI Review Labs</span><span>Updated Aug 20, 2026</span></div>
+      </article>
+      <aside class="scorebox">
+        <div class="eyebrow">AI Review Score</div>
+        <div class="score">9.1<small>/10</small></div>
+        <h3>Outstanding</h3>
+        <p>A top-tier general assistant with unusually consistent quality.</p>
+        <div class="note">Reasoning</div><div class="bar"><i style="width:94%"></i></div>
+        <div class="note">Speed</div><div class="bar"><i style="width:88%"></i></div>
+        <div class="note">Ease of use</div><div class="bar"><i style="width:92%"></i></div>
+        <div class="note">Value</div><div class="bar"><i style="width:83%"></i></div>
+      </aside>
+    </div>
+  </div>
+</section>
 
-<div class="container">
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Latest reviews</h2><a href="#">See all reviews →</a></div>
+    <div class="cards">
+      <article class="card"><span class="badge">IMAGE GENERATOR</span><h3>PixelForge 4</h3><p>Terrific prompt adherence and editing controls, but premium generations add up quickly.</p><div class="cardfoot"><span>Review</span><span class="mini-score">8.8</span></div></article>
+      <article class="card"><span class="badge">CODING AGENT</span><h3>DevPilot Max</h3><p>An ambitious autonomous coding system that shines on repo-scale tasks and still needs supervision.</p><div class="cardfoot"><span>Review</span><span class="mini-score">8.5</span></div></article>
+      <article class="card"><span class="badge">RESEARCH TOOL</span><h3>DeepScout</h3><p>Fast, source-heavy research summaries with an excellent workflow for students and analysts.</p><div class="cardfoot"><span>Review</span><span class="mini-score">8.2</span></div></article>
+    </div>
+  </div>
+</section>
 
-    <div class="rank"><div class="number">1</div><div><div class="name">Image - ChatGPT</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">2</div><div><div class="name">Image - Midjourney</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">3</div><div><div class="name">Image - FLUX</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">4</div><div><div class="name">Image - Google Gemini</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">5</div><div><div class="name">Image - Adobe Firefly</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">6</div><div><div class="name">Image - Leonardo.ai</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">7</div><div><div class="name">Image - Microsoft Copilot</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">8</div><div><div class="name">Image - DALL·E 3</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">9</div><div><div class="name">Image - Meta AI</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">10</div><div><div class="name">Image - CivitAI</div><div class="category">Image Models</div></div></div>
-    <div class="rank"><div class="number">11</div><div><div class="name">Image - Stable Diffusion</div><div class="category">Open Source</div></div></div>
-    <div class="rank"><div class="number">12</div><div><div class="name">Image - Bing Image Creator</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">13</div><div><div class="name">Image - NightCafe</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">14</div><div><div class="name">Image - StarryAI</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">15</div><div><div class="name">Image - Qwen</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">16</div><div><div class="name">Image - Wan</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">17</div><div><div class="name">Image - NOWai</div><div class="category">Image Generation</div></div></div>
-    <div class="rank"><div class="number">18</div><div><div class="name">Image - VQGAN+CLIP</div><div class="category">Classic Model</div></div></div>
-    <div class="rank"><div class="number">19</div><div><div class="name">Image - SoraAI</div><div class="category">Experimental</div></div></div>
-    <div class="rank"><div class="number">20</div><div><div class="name">Image - Other</div><div class="category">Unlisted Models</div></div></div>
+<section class="section" style="padding-top:10px">
+  <div class="wrap split">
+    <div>
+      <div class="section-head"><h2>AI assistant leaderboard</h2><a href="#">Full benchmark →</a></div>
+      <div class="table">
+        <div class="row head"><div>Product</div><div>Score</div><div>Value</div><div>Best for</div></div>
+        <div class="row"><div><span class="rank">1.</span> Nova Pro</div><div>9.1</div><div>A−</div><div>Overall</div></div>
+        <div class="row"><div><span class="rank">2.</span> Atlas AI</div><div>8.9</div><div>B+</div><div>Research</div></div>
+        <div class="row"><div><span class="rank">3.</span> Claudeon</div><div>8.7</div><div>A</div><div>Writing</div></div>
+        <div class="row"><div><span class="rank">4.</span> Forge Chat</div><div>8.4</div><div>A−</div><div>Coding</div></div>
+        <div class="row"><div><span class="rank">5.</span> Orbit</div><div>8.1</div><div>A</div><div>Free use</div></div>
+      </div>
+    </div>
+    <aside class="guide">
+      <div class="eyebrow">Buying Guide</div>
+      <h3>The best AI tools in 2026</h3>
+      <p>We tested dozens of assistants, coding tools, image generators, note-takers, search products, and agents to find which ones are actually worth using.</p>
+      <a class="btn" href="#">See our top picks</a>
+      <div class="note">Updated monthly · No paid placements in rankings</div>
+    </aside>
+  </div>
+</section>
 
-    <div class="rank"><div class="number">21</div><div><div class="name">Video</div><div class="category">Media Category</div></div></div>
-    <div class="rank"><div class="number">22</div><div><div class="name">Music</div><div class="category">Media Category</div></div></div>
-    <div class="rank"><div class="number">23</div><div><div class="name">Text</div><div class="category">Media Category</div></div></div>
-    <div class="rank"><div class="number">24</div><div><div class="name">Politics ⚖️</div><div class="category">Discussion Category</div></div></div>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Browse by category</h2></div>
+    <div class="categories">
+      <a class="pill" href="#">AI Assistants</a><a class="pill" href="#">Image Generators</a><a class="pill" href="#">Video AI</a>
+      <a class="pill" href="#">Coding</a><a class="pill" href="#">Research</a><a class="pill" href="#">Writing</a>
+      <a class="pill" href="#">Voice & Audio</a><a class="pill" href="#">Agents</a><a class="pill" href="#">Business AI</a>
+      <a class="pill" href="#">Local Models</a><a class="pill" href="#">Hardware</a>
+    </div>
+  </div>
+</section>
 
-</div>
+<section class="news">
+  <div class="wrap newsbox">
+    <div><h2>The useful AI newsletter</h2><p>New reviews, benchmark changes, and genuinely important product launches — no daily hype machine.</p></div>
+    <form class="email" onsubmit="event.preventDefault();alert('Prototype only — signup captured!')">
+      <input aria-label="Email address" type="email" placeholder="you@example.com" required>
+      <button>Subscribe</button>
+    </form>
+  </div>
+</section>
+</main>
 
-<div class="legend">
-    This is a sample ranking. Edit the order to match your own preferences or evaluation criteria.
-</div>
-
+<footer>
+  <div class="wrap foot">
+    <div><strong style="color:white">AIReview.net</strong><br>Independent AI reviews, tests & buying advice.</div>
+    <div>Reviews · Best AI · Benchmarks · Compare · Methodology · About · Ethics</div>
+  </div>
+</footer>
 </body>
 </html>
