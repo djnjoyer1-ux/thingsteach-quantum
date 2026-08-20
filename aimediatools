@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Media Tools Ranking</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #121212;
+        color: #fff;
+    }
+
+    h1 {
+        text-align: center;
+        padding: 25px;
+        margin: 0;
+        background: #1e1e1e;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .rank {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: #222;
+        margin: 10px 0;
+        padding: 15px;
+        border-radius: 10px;
+        transition: .2s;
+    }
+
+    .rank:hover {
+        transform: scale(1.02);
+        background: #2c2c2c;
+    }
+
+    .number {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #4CAF50;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .name {
+        font-size: 20px;
+    }
+
+    .category {
+        color: #aaa;
+        font-size: 14px;
+        margin-top: 4px;
+    }
+
+    .legend {
+        margin-top: 40px;
+        color: #aaa;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<h1>AI Media Tools Ranking</h1>
+
+<div class="container">
+
+    <div class="rank"><div class="number">1</div><div><div class="name">Image - ChatGPT</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">2</div><div><div class="name">Image - Midjourney</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">3</div><div><div class="name">Image - FLUX</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">4</div><div><div class="name">Image - Google Gemini</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">5</div><div><div class="name">Image - Adobe Firefly</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">6</div><div><div class="name">Image - Leonardo.ai</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">7</div><div><div class="name">Image - Microsoft Copilot</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">8</div><div><div class="name">Image - DALL·E 3</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">9</div><div><div class="name">Image - Meta AI</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">10</div><div><div class="name">Image - CivitAI</div><div class="category">Image Models</div></div></div>
+    <div class="rank"><div class="number">11</div><div><div class="name">Image - Stable Diffusion</div><div class="category">Open Source</div></div></div>
+    <div class="rank"><div class="number">12</div><div><div class="name">Image - Bing Image Creator</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">13</div><div><div class="name">Image - NightCafe</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">14</div><div><div class="name">Image - StarryAI</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">15</div><div><div class="name">Image - Qwen</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">16</div><div><div class="name">Image - Wan</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">17</div><div><div class="name">Image - NOWai</div><div class="category">Image Generation</div></div></div>
+    <div class="rank"><div class="number">18</div><div><div class="name">Image - VQGAN+CLIP</div><div class="category">Classic Model</div></div></div>
+    <div class="rank"><div class="number">19</div><div><div class="name">Image - SoraAI</div><div class="category">Experimental</div></div></div>
+    <div class="rank"><div class="number">20</div><div><div class="name">Image - Other</div><div class="category">Unlisted Models</div></div></div>
+
+    <div class="rank"><div class="number">21</div><div><div class="name">Video</div><div class="category">Media Category</div></div></div>
+    <div class="rank"><div class="number">22</div><div><div class="name">Music</div><div class="category">Media Category</div></div></div>
+    <div class="rank"><div class="number">23</div><div><div class="name">Text</div><div class="category">Media Category</div></div></div>
+    <div class="rank"><div class="number">24</div><div><div class="name">Politics ⚖️</div><div class="category">Discussion Category</div></div></div>
+
+</div>
+
+<div class="legend">
+    This is a sample ranking. Edit the order to match your own preferences or evaluation criteria.
+</div>
+
+</body>
+</html>
