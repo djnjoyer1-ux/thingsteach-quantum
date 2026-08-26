@@ -68,7 +68,7 @@ ul{margin:8px 0 0 20px;padding:0} li{margin:5px 0}
 
 <nav><div class="wrap">
 <a href="#summary">Executive summary</a><a href="#market">Market map</a><a href="#companies">Origins</a>
-<a href="#models">Models & prices</a><a href="#consumer">Websites & subscriptions</a>
+<a href="#models">Models & prices</a><a href="#consumer">Websites & subscriptions</a><a href="#free">Free models</a>
 <a href="#economics">Economics</a><a href="#open">Open vs closed</a><a href="#outlook">Outlook</a><a href="#sources">Sources</a>
 </div></nav>
 
@@ -77,7 +77,7 @@ ul{margin:8px 0 0 20px;padding:0} li{margin:5px 0}
 <section id="summary" class="card">
 <div class="kicker">Executive summary</div>
 <h2>There is no longer one AI market.</h2>
-<p class="lede">The industry has become a stack: model laboratories at the bottom, APIs and cloud distribution in the middle, and consumer or enterprise applications at the top. The same company may compete in all three layers, while open-weight models create a parallel market in which the model can be hosted by someone other than its creator.</p>
+<p class="lede">The industry has become a stack: model laboratories at the bottom, APIs and cloud distribution in the middle, and consumer or enterprise applications at the top. The same company may compete in all three layers, while free consumer tiers and open-weight models create a parallel market ranging from zero-cost hosted chat to independently deployed models.</p>
 <div class="grid">
   <div class="metric"><b>4–6</b><span>credible frontier commercial model families</span></div>
   <div class="metric"><b>$0.20–$10</b><span>rough flagship-family input API price range per 1M tokens, depending on model tier</span></div>
@@ -206,6 +206,112 @@ ul{margin:8px 0 0 20px;padding:0} li{margin:5px 0}
 </div>
 </section>
 
+
+<section id="free" class="card">
+<div class="kicker">Zero-cost access</div>
+<h2>Free AI models and free tiers</h2>
+<p class="lede">“Free” means two different things in AI. A <b>free hosted tier</b> lets a user access a provider's model without paying, but the provider still owns and operates it. An <b>open-weight model</b> can be downloaded and run independently; the model weights may cost $0, but the user still pays for hardware, electricity, cloud GPUs, storage and operations.</p>
+
+<h3>Free hosted AI services</h3>
+<table>
+<thead><tr><th>Service</th><th>$0 access</th><th>What you get</th><th>Important limitation</th><th>Website</th></tr></thead>
+<tbody>
+<tr>
+<td><b>ChatGPT Free</b></td>
+<td><span class="tag green">$0</span></td>
+<td>GPT-5.6 Luna is the default model for Free users. OpenAI announced unlimited text chats for Free users, plus a Think option for harder questions.</td>
+<td>Limits still apply to tools such as file uploads and images; premium models and higher limits require paid plans.</td>
+<td><a href="https://chatgpt.com">chatgpt.com</a></td>
+</tr>
+<tr>
+<td><b>Claude Free</b></td>
+<td><span class="tag green">$0</span></td>
+<td>Claude Sonnet 5 is the default model on the Free plan, with web/mobile/desktop chat, coding, writing, text/image analysis and web search.</td>
+<td>Usage is capped more tightly than paid plans; advanced models and higher usage are restricted to paid tiers.</td>
+<td><a href="https://claude.ai">claude.ai</a></td>
+</tr>
+<tr>
+<td><b>Gemini without an AI plan</b></td>
+<td><span class="tag green">$0</span></td>
+<td>Standard access to Gemini models including Flash-family options, plus selected Gemini app features.</td>
+<td>Lower usage limits and a smaller context window; Google lists 32K context for users without an AI plan versus up to 1M on higher paid tiers.</td>
+<td><a href="https://gemini.google.com">gemini.google.com</a></td>
+</tr>
+<tr>
+<td><b>Grok Free</b></td>
+<td><span class="tag green">$0</span></td>
+<td>Free Grok access with real-time web and X search, voice mode and connectors.</td>
+<td>Frontier-model access and higher usage limits are part of paid SuperGrok tiers.</td>
+<td><a href="https://grok.com">grok.com</a></td>
+</tr>
+<tr>
+<td><b>Qwen web experiences</b></td>
+<td><span class="tag green">Often $0</span></td>
+<td>Alibaba/Qwen provides public chat experiences in addition to commercial Model Studio APIs.</td>
+<td>Availability, models and usage limits vary by geography and service; commercial API use is separately metered.</td>
+<td><a href="https://qwen.ai">qwen.ai</a></td>
+</tr>
+<tr>
+<td><b>Meta AI</b></td>
+<td><span class="tag green">$0 consumer access</span></td>
+<td>AI assistant distributed through Meta's consumer ecosystem and Meta AI web experiences.</td>
+<td>The consumer service and downloadable model ecosystem are separate products; feature availability varies by market.</td>
+<td><a href="https://www.meta.ai">meta.ai</a></td>
+</tr>
+</tbody>
+</table>
+
+<h3>Free / open-weight models you can run yourself</h3>
+<table>
+<thead><tr><th>Family</th><th>Cost of weights</th><th>Typical access</th><th>Why it matters</th><th>Catch</th></tr></thead>
+<tbody>
+<tr>
+<td><b>Qwen 3.x open-weight models</b></td>
+<td><span class="tag green">$0 weights</span></td>
+<td>Hugging Face, ModelScope, local runtimes, vLLM, SGLang, llama.cpp, Ollama and cloud hosts</td>
+<td>One of the strongest open ecosystems. Qwen publishes models across small local sizes, mixture-of-experts models, coding, vision and agentic variants. Qwen3 open-weight releases use Apache 2.0 licensing.</td>
+<td>Running large variants requires significant RAM/VRAM or paid GPU infrastructure.</td>
+</tr>
+<tr>
+<td><b>Qwen3.8-Flash-Next</b></td>
+<td><span class="tag green">$0 weights</span></td>
+<td>Official weights released on Hugging Face and ModelScope on August 26, 2026</td>
+<td>A current example of how quickly high-end capabilities move into downloadable ecosystems.</td>
+<td>“Free download” does not imply free inference at scale.</td>
+</tr>
+<tr>
+<td><b>Meta Llama family</b></td>
+<td><span class="tag green">$0 weights under model license</span></td>
+<td>Third-party model hubs, local runtimes and many cloud platforms</td>
+<td>Historically one of the most important open-weight ecosystems, with broad tooling, fine-tuning and hosting support.</td>
+<td>Meta's model license is not identical to an OSI open-source software license; users should review the license for the specific release and use case.</td>
+</tr>
+<tr>
+<td><b>Other open ecosystems</b></td>
+<td><span class="tag green">Often $0 weights</span></td>
+<td>Hugging Face and independent model hubs</td>
+<td>Mistral, DeepSeek and numerous research/community models expand the self-hosted market and make model switching easier.</td>
+<td>Quality, licensing, safety tooling and commercial-use terms vary significantly by model.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="callout good"><b>Best free choice depends on the goal:</b> for a nontechnical user who simply wants a capable chatbot, use the hosted free tiers. For a developer who wants control, privacy, fine-tuning or offline use, an open-weight Qwen/Llama-class model is more strategically important.</div>
+
+<h3>The real cost of a “free” local model</h3>
+<p>Downloading a model can cost nothing, but inference is a compute workload. Small quantized models may run acceptably on a modern consumer laptop or desktop. Larger models can require tens or hundreds of gigabytes of memory and may need one or more GPUs. At business scale, the relevant comparison is therefore:</p>
+<div class="callout"><b>Hosted API cost</b> = tokens consumed × provider rate. &nbsp;&nbsp; <b>Self-hosted cost</b> = GPU/CPU depreciation or rental + electricity + engineering + serving infrastructure + monitoring + utilization losses.</div>
+<p>Self-hosting becomes economically attractive when usage is sufficiently high, workloads are predictable, privacy/control is valuable, or a smaller open model performs the task well enough. For occasional use, a free hosted tier or metered API is generally cheaper and much easier to operate.</p>
+
+<h3>Free does not mean equivalent</h3>
+<ul>
+<li><b>Free consumer tier:</b> easiest. No infrastructure required, but lower quotas and fewer premium models.</li>
+<li><b>Free developer/API tier:</b> useful for experiments, but quotas can change and production workloads normally become paid.</li>
+<li><b>Open weights:</b> maximum control. The intellectual property license permits access to weights, but compute remains your responsibility.</li>
+<li><b>Open source:</b> a stricter term than open-weight. Not every downloadable model qualifies as open-source under conventional software definitions.</li>
+</ul>
+</section>
+
 <section id="economics" class="card">
 <div class="kicker">Business analysis</div>
 <h2>What the price table actually tells us</h2>
@@ -281,6 +387,14 @@ ul{margin:8px 0 0 20px;padding:0} li{margin:5px 0}
 <h2>Primary sources used for the August 2026 snapshot</h2>
 <p class="small">Pricing and model availability change frequently. For procurement, verify the provider's live rate card immediately before purchase. Kimi pricing in this report is marked as reported because an official English-language rate card was not reliably surfaced during this review.</p>
 <ul>
+
+<li><a href="https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/">OpenAI — GPT-5.6 Luna access for Free users, August 2026</a></li>
+<li><a href="https://www.anthropic.com/pricing">Anthropic — Claude Free plan</a></li>
+<li><a href="https://www.anthropic.com/news/claude-sonnet-5">Anthropic — Sonnet 5 availability across plans</a></li>
+<li><a href="https://support.google.com/gemini/answer/16275805">Google — Gemini access and limits without an AI plan</a></li>
+<li><a href="https://x.ai/pricing">SpaceXAI/xAI — Grok Free plan</a></li>
+<li><a href="https://github.com/QwenLM/Qwen3">Qwen — Qwen3 open-weight licensing and ecosystem</a></li>
+<li><a href="https://github.com/QwenLM/Qwen3.8-Flash-Next">Qwen — Qwen3.8-Flash-Next open-weight release</a></li>
 <li><a href="https://developers.openai.com/api/docs/models/gpt-5.6-sol">OpenAI — GPT-5.6 Sol model page</a></li>
 <li><a href="https://openai.com/index/gpt-5-6/">OpenAI — GPT-5.6 release and availability</a></li>
 <li><a href="https://openai.com/business/pricing/">OpenAI — Business pricing</a></li>
