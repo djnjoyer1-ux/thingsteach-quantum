@@ -1,418 +1,262 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The AI Model Ecosystem — August 2026</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI-Review.net — AI Market Share Tracker</title>
+<meta name="description" content="Track adoption and market share across AI assistants, coding agents, foundation models, image, video, and open models." />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js"></script>
 <style>
-:root{
-  --bg:#f4f6f8; --paper:#ffffff; --ink:#17202a; --muted:#637083;
-  --line:#dfe4ea; --navy:#16324f; --blue:#2457d6; --soft:#eef3fb;
-  --green:#146c43; --gold:#9a6700; --red:#a33232;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
-a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header{background:linear-gradient(135deg,#10263c,#21496e);color:white;padding:54px 0 42px}
-header h1{font-size:42px;line-height:1.05;margin:0 0 12px;letter-spacing:-1.2px}
-header p{max-width:820px;color:#dbe7f2;font-size:18px;margin:0}
-.dateline{margin-top:18px;font-size:13px;color:#b9c9d9;text-transform:uppercase;letter-spacing:.09em}
-nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-nav .wrap{display:flex;gap:22px;overflow:auto;white-space:nowrap;padding-top:13px;padding-bottom:13px}
-nav a{font-size:13px;font-weight:650;color:#3f4d5d}
-main{padding:30px 0 70px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px;margin:0 0 22px;box-shadow:0 1px 2px rgba(0,0,0,.025)}
-h2{font-size:26px;margin:0 0 14px;color:var(--navy);letter-spacing:-.4px}
-h3{font-size:18px;margin:22px 0 9px;color:#233b53}
-.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--blue);margin-bottom:8px}
-.lede{font-size:19px;color:#334155;max-width:950px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
-.metric{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px}
-.metric b{display:block;font-size:22px;color:var(--navy);margin-bottom:4px}
-.metric span{font-size:12px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0 4px}
-th{background:#edf2f7;color:#304356;text-align:left;padding:10px;border-bottom:1px solid #ccd5df}
-td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:hover td{background:#fafcff}
-.tag{display:inline-block;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:750;background:#edf3ff;color:#214ea8;margin:2px 3px 2px 0}
-.tag.green{background:#eaf7ef;color:#17653e}.tag.gold{background:#fff5d9;color:#806000}.tag.gray{background:#eef1f4;color:#4a5562}
-.company{display:grid;grid-template-columns:170px 1fr;gap:22px;padding:18px 0;border-top:1px solid var(--line)}
-.company:first-of-type{border-top:none}
-.company .name{font-weight:800;font-size:19px;color:var(--navy)}
-.company .origin{font-size:12px;color:var(--muted);margin-top:3px}
-.callout{background:var(--soft);border-left:4px solid var(--blue);padding:14px 16px;border-radius:5px;margin:16px 0}
-.warn{background:#fff8e6;border-left-color:#d79b00}
-.good{background:#eef8f2;border-left-color:#1e8d57}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-ul{margin:8px 0 0 20px;padding:0} li{margin:5px 0}
-.small{font-size:12px;color:var(--muted)}
-.pillrow{margin:8px 0}
-.score{font-weight:700}
-.footer{color:#657386;font-size:12px;margin-top:26px}
-@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.company{grid-template-columns:1fr}}
-@media(max-width:560px){header h1{font-size:33px}.grid{grid-template-columns:1fr}.wrap{padding:0 15px}.card{padding:18px}table{font-size:11px}}
-@media print{nav{display:none}body{background:#fff}.card{box-shadow:none;break-inside:avoid}a{color:#000}}
+  :root{
+    --bg:#07090d; --panel:#0d1117; --panel2:#111722; --border:#202938; --text:#eef3f8;
+    --muted:#8b98aa; --soft:#151c27; --accent:#78a7ff; --green:#5ad7a3; --amber:#ffc66d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+    radial-gradient(1100px 650px at 10% -15%,rgba(75,113,255,.14),transparent 55%),
+    radial-gradient(900px 500px at 95% 5%,rgba(85,217,174,.09),transparent 55%),
+    var(--bg); color:var(--text); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  a{color:#a8c6ff;text-decoration:none}
+  .wrap{max-width:1450px;margin:auto;padding:28px}
+  header{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:26px}
+  .brand{font-weight:800;letter-spacing:-.04em;font-size:30px}.brand span{color:#88adff}
+  .sub{max-width:760px;color:var(--muted);line-height:1.55;margin-top:8px}
+  .asof{text-align:right;color:var(--muted);font-size:13px}.asof b{display:block;color:var(--text);font-size:14px}
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 28px}
+  .chip{border:1px solid var(--border);background:#0b1017;color:#a9b4c2;padding:8px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+  .chip.active{background:#182236;color:#fff;border-color:#355280}
+  .hero{display:grid;grid-template-columns:1.6fr .8fr .8fr;gap:14px;margin-bottom:20px}
+  .stat,.card{border:1px solid var(--border);background:linear-gradient(180deg,rgba(17,23,34,.92),rgba(10,14,20,.92));border-radius:16px}
+  .stat{padding:18px 20px}.kicker{font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .big{font-size:34px;font-weight:800;letter-spacing:-.05em;margin:5px 0}.small{font-size:13px;color:var(--muted);line-height:1.45}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{padding:18px;min-height:430px}.card h2{font-size:18px;margin:0}.meta{font-size:12px;color:var(--muted);margin:6px 0 14px}
+  .chartbox{height:295px;position:relative}
+  .legend-note{font-size:11px;color:var(--muted);border-top:1px solid var(--border);margin-top:14px;padding-top:10px}
+  .badge{display:inline-block;font-size:10px;padding:4px 7px;border-radius:7px;margin-left:6px;vertical-align:2px}
+  .measured{background:rgba(90,215,163,.12);color:#79e0b5}.proxy{background:rgba(255,198,109,.11);color:#ffd28a}
+  .release{margin-top:20px;padding:20px}.release h2{margin:0 0 5px}.tablewrap{overflow:auto;margin-top:15px}
+  table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+  th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+  footer{color:var(--muted);font-size:12px;line-height:1.6;padding:24px 2px 40px}
+  .source-list{columns:2;column-gap:30px}.source-list div{break-inside:avoid;margin-bottom:8px}
+  @media(max-width:950px){.grid,.hero{grid-template-columns:1fr}.asof{text-align:left}header{display:block}.source-list{columns:1}}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-  <div class="wrap">
-    <div class="kicker" style="color:#9fc8ff">Industry briefing</div>
-    <h1>The AI Model Ecosystem</h1>
-    <p>Origins, flagship models, access points, prices, competitive positioning, and the business structure of the frontier AI market.</p>
-    <div class="dateline">Market snapshot • 26 August 2026 • Prices in USD unless noted</div>
+  <div>
+    <div class="brand">AI-<span>Review</span>.net</div>
+    <div class="sub">A market-intelligence dashboard for tracking which AI products are winning — by category, adoption, and enterprise spend. Release markers show when important products entered the market.</div>
   </div>
+  <div class="asof"><b>Market tracker</b>Updated Sep 14, 2026<br>Prototype / source-aware data model</div>
 </header>
 
-<nav><div class="wrap">
-<a href="#summary">Executive summary</a><a href="#market">Market map</a><a href="#companies">Origins</a>
-<a href="#models">Models & prices</a><a href="#consumer">Websites & subscriptions</a><a href="#free">Free models</a>
-<a href="#economics">Economics</a><a href="#open">Open vs closed</a><a href="#outlook">Outlook</a><a href="#sources">Sources</a>
-</div></nav>
-
-<main class="wrap">
-
-<section id="summary" class="card">
-<div class="kicker">Executive summary</div>
-<h2>There is no longer one AI market.</h2>
-<p class="lede">The industry has become a stack: model laboratories at the bottom, APIs and cloud distribution in the middle, and consumer or enterprise applications at the top. The same company may compete in all three layers, while free consumer tiers and open-weight models create a parallel market ranging from zero-cost hosted chat to independently deployed models.</p>
-<div class="grid">
-  <div class="metric"><b>4–6</b><span>credible frontier commercial model families</span></div>
-  <div class="metric"><b>$0.20–$10</b><span>rough flagship-family input API price range per 1M tokens, depending on model tier</span></div>
-  <div class="metric"><b>~1M</b><span>context windows are becoming common at the high end</span></div>
-  <div class="metric"><b>3 layers</b><span>models → infrastructure/APIs → applications & agents</span></div>
-</div>
-<div class="callout"><b>Central strategic point:</b> raw model quality is becoming less differentiating. Distribution, workflow integration, inference cost, proprietary data access, agent reliability, security, and ecosystem lock-in are becoming more important.</div>
-</section>
-
-<section id="market" class="card">
-<div class="kicker">Competitive map</div>
-<h2>Who is competing — and how</h2>
-<table>
-<thead><tr><th>Company / ecosystem</th><th>Primary model family</th><th>Business position</th><th>Structural advantage</th><th>Main risk</th></tr></thead>
-<tbody>
-<tr><td><b>OpenAI</b></td><td>GPT-5.6 (Sol / Terra / Luna)</td><td>Full-stack AI platform</td><td>ChatGPT distribution, developer platform, coding/agent products, broad tool ecosystem</td><td>High infrastructure costs; intense competition at every layer</td></tr>
-<tr><td><b>Anthropic</b></td><td>Claude 5 (Sonnet / Opus / Fable; restricted Mythos)</td><td>Premium model + enterprise/coding platform</td><td>Strong reputation in coding, long-horizon agents and enterprise use</td><td>Less consumer distribution than Google/OpenAI; expensive frontier inference</td></tr>
-<tr><td><b>Google</b></td><td>Gemini 3.x</td><td>AI embedded across a global software/cloud ecosystem</td><td>Search, Workspace, Android, Cloud, YouTube, custom silicon and enormous distribution</td><td>Complex product portfolio; must avoid cannibalizing existing businesses</td></tr>
-<tr><td><b>xAI / SpaceXAI</b></td><td>Grok 4.x</td><td>Real-time assistant + API + agent/coding platform</td><td>X data/distribution, aggressive pricing, web/X search, integrated media generation</td><td>Younger enterprise ecosystem and narrower installed business base</td></tr>
-<tr><td><b>Alibaba</b></td><td>Qwen 3.x</td><td>Cloud AI + open-model ecosystem</td><td>Low pricing, Alibaba Cloud, strong Chinese and international developer base</td><td>Geopolitical/regulatory barriers in some markets</td></tr>
-<tr><td><b>Moonshot AI</b></td><td>Kimi</td><td>High-performance independent challenger</td><td>Long context, competitive reasoning and price-performance</td><td>Smaller global distribution and enterprise channel</td></tr>
-<tr><td><b>Meta</b></td><td>Llama / Meta AI models</td><td>Open-weight ecosystem + consumer distribution</td><td>WhatsApp, Instagram, Facebook, open-weight adoption and third-party hosting</td><td>Monetization is indirect compared with API-first competitors</td></tr>
-</tbody>
-</table>
-</section>
-
-<section id="companies" class="card">
-<div class="kicker">Origins</div>
-<h2>Where the major ecosystems came from</h2>
-
-<div class="company">
-<div><div class="name">OpenAI</div><div class="origin">Founded 2015 • United States</div></div>
-<div>Originally founded as an AI research organization, OpenAI shifted toward a capped-profit/commercial structure to fund increasingly expensive model training. GPT became the dominant product family after the transformer architecture proved scalable. ChatGPT, launched in 2022, transformed OpenAI from a model supplier into a consumer platform. By 2026 the GPT-5.6 family spans premium frontier reasoning (Sol), balanced workloads (Terra), and low-cost volume inference (Luna).</div>
+<div class="chips" id="filters">
+  <button class="chip active" data-filter="all">All categories</button>
+  <button class="chip" data-filter="assistant">Assistants</button>
+  <button class="chip" data-filter="coding">Coding</button>
+  <button class="chip" data-filter="enterprise">Enterprise APIs</button>
+  <button class="chip" data-filter="open">Open models</button>
+  <button class="chip" data-filter="image">Image</button>
+  <button class="chip" data-filter="video">Video</button>
 </div>
 
-<div class="company">
-<div><div class="name">Anthropic</div><div class="origin">Founded 2021 • United States</div></div>
-<div>Anthropic was founded by former OpenAI researchers and built its identity around model reliability, controllability and safety research. Claude evolved into a strong competitor in enterprise analysis and software development. Its 2026 lineup explicitly segments capability: Sonnet for mainstream high-end work, Opus for premium agents, Fable for extremely difficult long-running work, and Mythos for restricted frontier capabilities.</div>
-</div>
-
-<div class="company">
-<div><div class="name">Google / DeepMind</div><div class="origin">DeepMind 2010; Google Brain era; unified as Google DeepMind in 2023</div></div>
-<div>Google helped create the technical foundation of the modern LLM era: the 2017 transformer paper came from Google researchers. Gemini is the successor to the Bard-era product strategy and is developed inside Google DeepMind. Its differentiator is not merely model quality; Google can place Gemini inside Search, Gmail, Docs, Android, Cloud, Chrome and developer tooling.</div>
-</div>
-
-<div class="company">
-<div><div class="name">xAI</div><div class="origin">Founded 2023 • United States</div></div>
-<div>xAI entered late but used large-scale compute investment and integration with X to build Grok rapidly. The ecosystem has expanded beyond chat into an API, Grok Build, real-time web/X search, voice, image and video. In 2026 its flagship Grok 4.6 is priced aggressively relative to premium frontier competitors.</div>
-</div>
-
-<div class="company">
-<div><div class="name">Alibaba Qwen</div><div class="origin">Qwen launched 2023 • China</div></div>
-<div>Qwen is Alibaba's large-model family, distributed through Alibaba Cloud Model Studio and, for many variants, open-weight releases. Its strategic role is similar to a combination of cloud platform, model laboratory and developer ecosystem. Qwen's pricing places substantial pressure on Western API providers, particularly for high-volume workloads.</div>
-</div>
-
-<div class="company">
-<div><div class="name">Moonshot AI / Kimi</div><div class="origin">Founded 2023 • China</div></div>
-<div>Moonshot AI built Kimi around long-context use and later expanded into frontier reasoning and agentic models. It represents a broader trend: Chinese laboratories are no longer simply producing lower-cost alternatives; they increasingly compete directly on advanced reasoning and coding while keeping inference prices comparatively low.</div>
-</div>
-
-<div class="company">
-<div><div class="name">Meta</div><div class="origin">Llama launched 2023 • United States</div></div>
-<div>Meta's strategy differs from API-first laboratories. Llama popularized high-quality open-weight models, allowing developers and cloud providers to run or fine-tune models outside Meta's own API. Meta can monetize AI indirectly through advertising, engagement, devices and its social platforms, so it has stronger incentives than most rivals to commoditize the model layer.</div>
-</div>
+<section class="hero">
+  <div class="stat"><div class="kicker">Biggest structural shift</div><div class="big">Claude ↑ / OpenAI ↓</div><div class="small">In enterprise LLM spend, Anthropic rose from ~12% in 2023 to ~40% in 2025, while OpenAI fell from ~50% to ~27%.</div></div>
+  <div class="stat"><div class="kicker">Coding adoption</div><div class="big">39%</div><div class="small">Claude Code usage at work among professional developers, May–Jul 2026 (JetBrains).</div></div>
+  <div class="stat"><div class="kicker">Agent penetration</div><div class="big">90%</div><div class="small">Professional developers using coding agents at least weekly, May–Jul 2026 (JetBrains).</div></div>
 </section>
 
-<section id="models" class="card">
-<div class="kicker">Commercial model comparison</div>
-<h2>Representative 2026 flagship pricing</h2>
-<p class="small">API prices below are standard or currently promoted direct-provider prices per 1 million tokens where official information was available. Context length, cache pricing, batch discounts, regional processing and reasoning-token accounting can materially change real-world cost.</p>
-<table>
-<thead><tr><th>Provider</th><th>Representative model</th><th>Input / 1M</th><th>Output / 1M</th><th>Context</th><th>Positioning</th></tr></thead>
-<tbody>
-<tr><td>OpenAI</td><td><b>GPT-5.6 Sol</b></td><td>$4 promotional direct rate</td><td>$20 promotional direct rate</td><td>1.05M</td><td><span class="tag">frontier</span><span class="tag">agents</span><span class="tag">coding</span></td></tr>
-<tr><td>OpenAI</td><td><b>GPT-5.6 Terra</b></td><td>$2</td><td>$12</td><td>1.05M</td><td><span class="tag green">balanced</span></td></tr>
-<tr><td>OpenAI</td><td><b>GPT-5.6 Luna</b></td><td>$0.20</td><td>$1.20</td><td>1.05M</td><td><span class="tag gold">high-volume</span></td></tr>
-<tr><td>Anthropic</td><td><b>Claude Sonnet 5</b></td><td>$2</td><td>$10</td><td>provider-dependent / model docs</td><td><span class="tag green">mainstream premium</span></td></tr>
-<tr><td>Anthropic</td><td><b>Claude Opus 5</b></td><td>$5</td><td>$25</td><td>large-context</td><td><span class="tag">premium agents</span></td></tr>
-<tr><td>Anthropic</td><td><b>Claude Fable 5</b></td><td>$10</td><td>$50</td><td>large-context</td><td><span class="tag">maximum capability</span></td></tr>
-<tr><td>Google</td><td><b>Gemini 3.1 Pro</b></td><td>$2 ≤200K; $4 >200K</td><td>$12 ≤200K; $18 >200K</td><td>long-context</td><td><span class="tag">multimodal</span><span class="tag">Google Cloud</span></td></tr>
-<tr><td>Google</td><td><b>Gemini 3.7 Flash</b></td><td>$0.75 promo</td><td>$3.75 promo</td><td>long-context</td><td><span class="tag gold">fast</span><span class="tag green">price/performance</span></td></tr>
-<tr><td>xAI</td><td><b>Grok 4.6</b></td><td>$2</td><td>$6</td><td>500K</td><td><span class="tag">agents</span><span class="tag">web/X</span></td></tr>
-<tr><td>Alibaba</td><td><b>Qwen 3.8 Max</b></td><td>$1.65 global regions; $2 Singapore</td><td>$4.951 global regions; $6 Singapore</td><td>1M</td><td><span class="tag green">cost-efficient</span><span class="tag">global cloud</span></td></tr>
-<tr><td>Moonshot</td><td><b>Kimi K3</b></td><td>reported ~$3</td><td>reported ~$15</td><td>~1M reported</td><td><span class="tag gray">verify before budgeting</span></td></tr>
-</tbody>
-</table>
-<div class="callout warn"><b>Pricing caveat:</b> token price is not the same as task price. A model that uses substantially more hidden/reasoning output tokens may cost more to finish the same task even when its posted per-token price is lower. Caching, batch APIs, long-context multipliers, tool calls and retries also matter.</div>
-</section>
+<main class="grid">
+  <article class="card" data-cat="assistant">
+    <h2>General AI assistants <span class="badge proxy">proxy share</span></h2>
+    <div class="meta">Relative consumer/web usage index. Useful for direction, not audited MAU market share.</div>
+    <div class="chartbox"><canvas id="assistants"></canvas></div>
+    <div class="legend-note">Release markers: ChatGPT (Nov 2022), Claude (Mar 2023), Gemini model family (Dec 2023). Series are normalized illustrative trend estimates anchored to public traffic/adoption reports.</div>
+  </article>
 
-<section id="consumer" class="card">
-<div class="kicker">Distribution</div>
-<h2>Websites, subscriptions and how users actually reach the models</h2>
-<div class="two">
-<div>
-<h3>OpenAI</h3>
-<p><b>Consumer:</b> ChatGPT. <b>Developer:</b> OpenAI API / developer platform. <b>Enterprise:</b> ChatGPT Business and Enterprise. <b>Adjacent:</b> Codex, Work, tools, multimodal generation.</p>
-<p>OpenAI's published consumer price anchors have historically included <b>Plus at $20/month</b> and <b>Pro at $200/month</b>; its current Business page lists <b>$20/user/month annually</b> or <b>$25 monthly</b> for 2+ users.</p>
-<p><a href="https://chatgpt.com">chatgpt.com</a> · <a href="https://openai.com/chatgpt/pricing">pricing</a> · <a href="https://developers.openai.com/api/docs/models">API models</a></p>
+  <article class="card" data-cat="coding">
+    <h2>AI coding tools <span class="badge measured">survey measured</span></h2>
+    <div class="meta">% of professional developers using each tool at work. Multi-select; lines do not sum to 100%.</div>
+    <div class="chartbox"><canvas id="coding"></canvas></div>
+    <div class="legend-note">JetBrains Developer Ecosystem / AI Pulse surveys. Known points include Jan 2026 and May–Jul 2026. Intermediate points are visually interpolated.</div>
+  </article>
 
-<h3>Anthropic</h3>
-<p><b>Consumer:</b> Claude. <b>Developer:</b> Claude Platform/API. <b>Enterprise:</b> Team and Enterprise. <b>Adjacent:</b> Claude Code and agentic workflows.</p>
-<p>Anthropic's pricing page lists <b>Max from $100/month</b> and Team at <b>$25/user/month annually</b> or <b>$30 monthly</b>; Pro is the standard paid individual tier. API pricing is separate.</p>
-<p><a href="https://claude.ai">claude.ai</a> · <a href="https://www.anthropic.com/pricing">pricing</a> · <a href="https://www.anthropic.com/claude">models</a></p>
+  <article class="card" data-cat="enterprise">
+    <h2>Enterprise foundation-model share <span class="badge measured">spend / usage</span></h2>
+    <div class="meta">Estimated share of enterprise LLM API usage / spend.</div>
+    <div class="chartbox"><canvas id="enterprise"></canvas></div>
+    <div class="legend-note">Menlo Ventures: OpenAI ~50%→27% (2023→2025), Anthropic ~12%→40%, Google ~7%→21%. Remainder grouped as Other.</div>
+  </article>
 
-<h3>Google</h3>
-<p><b>Consumer:</b> Gemini. <b>Developer:</b> Gemini API / AI Studio. <b>Enterprise:</b> Vertex AI and Gemini Enterprise. <b>Distribution:</b> Workspace, Search, Android, Chrome and Google One bundles.</p>
-<p>Google increasingly bundles AI with storage and other services rather than selling a stand-alone chatbot alone. Its US AI plans include Plus, Pro and Ultra tiers, with model access bundled alongside cloud storage and other Google products.</p>
-<p><a href="https://gemini.google.com">gemini.google.com</a> · <a href="https://one.google.com/about/google-ai-plans/">AI plans</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">API pricing</a></p>
-</div>
+  <article class="card" data-cat="open">
+    <h2>Open-weight model ecosystem <span class="badge proxy">proxy share</span></h2>
+    <div class="meta">Illustrative share of open-model usage across developer/startup channels.</div>
+    <div class="chartbox"><canvas id="openmodels"></canvas></div>
+    <div class="legend-note">Enterprise open-weight share is about 11% of total LLM usage in Menlo's 2025 estimate. Family-level trend below is a proxy inspired by vLLM/OpenRouter ecosystem direction.</div>
+  </article>
 
-<div>
-<h3>xAI</h3>
-<p><b>Consumer:</b> Grok web and mobile. <b>Developer:</b> SpaceXAI/xAI API. <b>Adjacent:</b> Grok Build, Imagine, Voice, X and web search.</p>
-<p>Current published consumer tiers include <b>Free</b>, <b>SuperGrok at $30/month</b>, and <b>SuperGrok Plus at $100/month</b>, with additional higher/business tiers.</p>
-<p><a href="https://grok.com">grok.com</a> · <a href="https://x.ai/pricing">pricing</a> · <a href="https://x.ai/api">API</a></p>
+  <article class="card" data-cat="image">
+    <h2>AI image generation <span class="badge proxy">traffic / usage proxy</span></h2>
+    <div class="meta">Standalone + embedded product share is difficult to measure; this chart is intentionally labeled as a proxy.</div>
+    <div class="chartbox"><canvas id="image"></canvas></div>
+    <div class="legend-note">Embedded image generation inside ChatGPT and Gemini makes standalone-web market-share comparisons incomplete.</div>
+  </article>
 
-<h3>Alibaba / Qwen</h3>
-<p><b>Consumer:</b> Qwen chat experiences vary by market. <b>Developer:</b> Alibaba Cloud Model Studio. <b>Open ecosystem:</b> numerous Qwen releases are distributed for third-party deployment.</p>
-<p>Its strategic advantage is less a single consumer subscription and more the combination of cloud inference, model breadth, low prices and open-model adoption.</p>
-<p><a href="https://www.alibabacloud.com/en/product/model-studio">Alibaba Cloud Model Studio</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">pricing</a></p>
-
-<h3>Moonshot / Kimi and Meta</h3>
-<p>Kimi is primarily accessed through Kimi's consumer products and Moonshot's developer services. Meta distributes AI through its own apps and open-weight model releases rather than relying on one paid API-centric funnel.</p>
-<p><a href="https://kimi.com">kimi.com</a> · <a href="https://www.meta.ai">meta.ai</a></p>
-</div>
-</div>
-</section>
-
-
-<section id="free" class="card">
-<div class="kicker">Zero-cost access</div>
-<h2>Free AI models and free tiers</h2>
-<p class="lede">“Free” means two different things in AI. A <b>free hosted tier</b> lets a user access a provider's model without paying, but the provider still owns and operates it. An <b>open-weight model</b> can be downloaded and run independently; the model weights may cost $0, but the user still pays for hardware, electricity, cloud GPUs, storage and operations.</p>
-
-<h3>Free hosted AI services</h3>
-<table>
-<thead><tr><th>Service</th><th>$0 access</th><th>What you get</th><th>Important limitation</th><th>Website</th></tr></thead>
-<tbody>
-<tr>
-<td><b>ChatGPT Free</b></td>
-<td><span class="tag green">$0</span></td>
-<td>GPT-5.6 Luna is the default model for Free users. OpenAI announced unlimited text chats for Free users, plus a Think option for harder questions.</td>
-<td>Limits still apply to tools such as file uploads and images; premium models and higher limits require paid plans.</td>
-<td><a href="https://chatgpt.com">chatgpt.com</a></td>
-</tr>
-<tr>
-<td><b>Claude Free</b></td>
-<td><span class="tag green">$0</span></td>
-<td>Claude Sonnet 5 is the default model on the Free plan, with web/mobile/desktop chat, coding, writing, text/image analysis and web search.</td>
-<td>Usage is capped more tightly than paid plans; advanced models and higher usage are restricted to paid tiers.</td>
-<td><a href="https://claude.ai">claude.ai</a></td>
-</tr>
-<tr>
-<td><b>Gemini without an AI plan</b></td>
-<td><span class="tag green">$0</span></td>
-<td>Standard access to Gemini models including Flash-family options, plus selected Gemini app features.</td>
-<td>Lower usage limits and a smaller context window; Google lists 32K context for users without an AI plan versus up to 1M on higher paid tiers.</td>
-<td><a href="https://gemini.google.com">gemini.google.com</a></td>
-</tr>
-<tr>
-<td><b>Grok Free</b></td>
-<td><span class="tag green">$0</span></td>
-<td>Free Grok access with real-time web and X search, voice mode and connectors.</td>
-<td>Frontier-model access and higher usage limits are part of paid SuperGrok tiers.</td>
-<td><a href="https://grok.com">grok.com</a></td>
-</tr>
-<tr>
-<td><b>Qwen web experiences</b></td>
-<td><span class="tag green">Often $0</span></td>
-<td>Alibaba/Qwen provides public chat experiences in addition to commercial Model Studio APIs.</td>
-<td>Availability, models and usage limits vary by geography and service; commercial API use is separately metered.</td>
-<td><a href="https://qwen.ai">qwen.ai</a></td>
-</tr>
-<tr>
-<td><b>Meta AI</b></td>
-<td><span class="tag green">$0 consumer access</span></td>
-<td>AI assistant distributed through Meta's consumer ecosystem and Meta AI web experiences.</td>
-<td>The consumer service and downloadable model ecosystem are separate products; feature availability varies by market.</td>
-<td><a href="https://www.meta.ai">meta.ai</a></td>
-</tr>
-</tbody>
-</table>
-
-<h3>Free / open-weight models you can run yourself</h3>
-<table>
-<thead><tr><th>Family</th><th>Cost of weights</th><th>Typical access</th><th>Why it matters</th><th>Catch</th></tr></thead>
-<tbody>
-<tr>
-<td><b>Qwen 3.x open-weight models</b></td>
-<td><span class="tag green">$0 weights</span></td>
-<td>Hugging Face, ModelScope, local runtimes, vLLM, SGLang, llama.cpp, Ollama and cloud hosts</td>
-<td>One of the strongest open ecosystems. Qwen publishes models across small local sizes, mixture-of-experts models, coding, vision and agentic variants. Qwen3 open-weight releases use Apache 2.0 licensing.</td>
-<td>Running large variants requires significant RAM/VRAM or paid GPU infrastructure.</td>
-</tr>
-<tr>
-<td><b>Qwen3.8-Flash-Next</b></td>
-<td><span class="tag green">$0 weights</span></td>
-<td>Official weights released on Hugging Face and ModelScope on August 26, 2026</td>
-<td>A current example of how quickly high-end capabilities move into downloadable ecosystems.</td>
-<td>“Free download” does not imply free inference at scale.</td>
-</tr>
-<tr>
-<td><b>Meta Llama family</b></td>
-<td><span class="tag green">$0 weights under model license</span></td>
-<td>Third-party model hubs, local runtimes and many cloud platforms</td>
-<td>Historically one of the most important open-weight ecosystems, with broad tooling, fine-tuning and hosting support.</td>
-<td>Meta's model license is not identical to an OSI open-source software license; users should review the license for the specific release and use case.</td>
-</tr>
-<tr>
-<td><b>Other open ecosystems</b></td>
-<td><span class="tag green">Often $0 weights</span></td>
-<td>Hugging Face and independent model hubs</td>
-<td>Mistral, DeepSeek and numerous research/community models expand the self-hosted market and make model switching easier.</td>
-<td>Quality, licensing, safety tooling and commercial-use terms vary significantly by model.</td>
-</tr>
-</tbody>
-</table>
-
-<div class="callout good"><b>Best free choice depends on the goal:</b> for a nontechnical user who simply wants a capable chatbot, use the hosted free tiers. For a developer who wants control, privacy, fine-tuning or offline use, an open-weight Qwen/Llama-class model is more strategically important.</div>
-
-<h3>The real cost of a “free” local model</h3>
-<p>Downloading a model can cost nothing, but inference is a compute workload. Small quantized models may run acceptably on a modern consumer laptop or desktop. Larger models can require tens or hundreds of gigabytes of memory and may need one or more GPUs. At business scale, the relevant comparison is therefore:</p>
-<div class="callout"><b>Hosted API cost</b> = tokens consumed × provider rate. &nbsp;&nbsp; <b>Self-hosted cost</b> = GPU/CPU depreciation or rental + electricity + engineering + serving infrastructure + monitoring + utilization losses.</div>
-<p>Self-hosting becomes economically attractive when usage is sufficiently high, workloads are predictable, privacy/control is valuable, or a smaller open model performs the task well enough. For occasional use, a free hosted tier or metered API is generally cheaper and much easier to operate.</p>
-
-<h3>Free does not mean equivalent</h3>
-<ul>
-<li><b>Free consumer tier:</b> easiest. No infrastructure required, but lower quotas and fewer premium models.</li>
-<li><b>Free developer/API tier:</b> useful for experiments, but quotas can change and production workloads normally become paid.</li>
-<li><b>Open weights:</b> maximum control. The intellectual property license permits access to weights, but compute remains your responsibility.</li>
-<li><b>Open source:</b> a stricter term than open-weight. Not every downloadable model qualifies as open-source under conventional software definitions.</li>
-</ul>
-</section>
-
-<section id="economics" class="card">
-<div class="kicker">Business analysis</div>
-<h2>What the price table actually tells us</h2>
-
-<h3>1. Frontier intelligence is being tiered like cloud compute</h3>
-<p>OpenAI's Sol/Terra/Luna structure, Anthropic's Fable/Opus/Sonnet segmentation, and Google's Pro/Flash strategy all point in the same direction: customers will not buy a single “best model.” Applications will route easy tasks to cheap models and escalate only difficult work to expensive ones. Model routing therefore becomes a core economic capability.</p>
-
-<h3>2. Output tokens are the expensive side of the business</h3>
-<p>Across most providers, output tokens cost several times more than input. That reflects the sequential nature of generation and the compute required to produce reasoning and responses. Agentic systems can amplify this because a single user request may generate many internal turns, tool calls and retries.</p>
-
-<h3>3. Caching is turning prompts into an economic asset</h3>
-<p>Providers increasingly discount cached input dramatically. For enterprises with stable system prompts, large codebases, long policy documents or repeated context, architecture determines cost. A poorly designed application can pay repeatedly to ingest the same information; a well-designed one can reuse cached context.</p>
-
-<h3>4. “Cheap Chinese model” is becoming an obsolete category</h3>
-<p>Qwen and Kimi illustrate a broader competitive change. The leading Chinese ecosystems increasingly compete on model quality, long context, coding and reasoning while maintaining aggressive prices. The result is global downward pressure on inference margins.</p>
-
-<h3>5. Consumer subscriptions are becoming bundles</h3>
-<p>ChatGPT, Claude, Gemini and Grok are not simply interfaces to one model. Subscription value is shifting toward research, coding agents, cloud workspaces, image/video, voice, connectors, storage and automation. Google has the strongest natural bundling advantage because it already owns a large productivity and consumer software stack.</p>
-</section>
-
-<section id="open" class="card">
-<div class="kicker">Strategic fault line</div>
-<h2>Closed APIs vs open-weight models</h2>
-<table>
-<thead><tr><th></th><th>Closed / hosted frontier API</th><th>Open-weight / self-hostable ecosystem</th></tr></thead>
-<tbody>
-<tr><td><b>Examples</b></td><td>GPT, Claude, Gemini, Grok premium APIs</td><td>Llama, many Qwen variants, Mistral and other downloadable models</td></tr>
-<tr><td><b>Best for</b></td><td>Maximum capability, fast deployment, managed infrastructure</td><td>Control, customization, private deployment, predictable infrastructure</td></tr>
-<tr><td><b>Economics</b></td><td>Variable usage bill; provider captures inference margin</td><td>Weights may be inexpensive/free, but customer pays hardware, hosting and operations</td></tr>
-<tr><td><b>Lock-in</b></td><td>API behavior, tools and proprietary features can create switching costs</td><td>Greater portability, though fine-tunes and serving stacks still create operational lock-in</td></tr>
-<tr><td><b>Data control</b></td><td>Depends on provider contract, region and enterprise controls</td><td>Can be fully controlled when deployed on customer infrastructure</td></tr>
-<tr><td><b>Innovation speed</b></td><td>Usually first access to the absolute frontier</td><td>Fast community iteration and specialization; frontier gap varies over time</td></tr>
-</tbody>
-</table>
-<div class="callout good"><b>Likely equilibrium:</b> both survive. Premium proprietary models remain attractive for the hardest work; open-weight models dominate many private, embedded, regulated and cost-sensitive workloads.</div>
-</section>
-
-<section id="outlook" class="card">
-<div class="kicker">2026 ecosystem outlook</div>
-<h2>The next competitive battlefield is above the model</h2>
-<p>Model benchmarks still matter, but they are becoming less decisive as scores converge and new releases leapfrog each other every few months. The durable advantages increasingly sit elsewhere:</p>
-<ul>
-<li><b>Distribution:</b> ChatGPT's user base; Google's Search/Workspace/Android; Meta's social apps; xAI's X integration.</li>
-<li><b>Developer ecosystem:</b> APIs, SDK compatibility, documentation, observability, rate limits, routing and partner marketplaces.</li>
-<li><b>Agent infrastructure:</b> models that can reliably use browsers, code, files, enterprise systems and long-running cloud computers.</li>
-<li><b>Compute economics:</b> custom accelerators, inference optimization, caching and utilization can matter as much as training breakthroughs.</li>
-<li><b>Enterprise trust:</b> data residency, no-training guarantees, compliance, audit controls, identity management and contractual support.</li>
-<li><b>Proprietary context:</b> access to a company's email, documents, code and workflows can make an otherwise similar model much more useful.</li>
-</ul>
-
-<div class="callout"><b>Bottom line:</b> AI is evolving from a “best chatbot” contest into an operating-platform contest. The winning businesses may not be the ones with the highest benchmark score on a particular date, but the ones that combine sufficiently strong models with the lowest effective task cost, the strongest distribution, and the deepest integration into real work.</div>
-</section>
-
-<section class="card">
-<div class="kicker">Buyer framework</div>
-<h2>How a business should choose</h2>
-<table>
-<thead><tr><th>Priority</th><th>Start by evaluating</th><th>Why</th></tr></thead>
-<tbody>
-<tr><td>Maximum reasoning / difficult knowledge work</td><td>OpenAI Sol, Claude Opus/Fable, Gemini Pro</td><td>Use task-level evaluations; benchmark rank alone is insufficient.</td></tr>
-<tr><td>High-volume automation</td><td>OpenAI Luna/Terra, Gemini Flash, Qwen, Grok</td><td>Inference cost and latency can dominate economics.</td></tr>
-<tr><td>Coding / software agents</td><td>Claude, OpenAI, Grok, Gemini, Qwen</td><td>Evaluate on your own repositories and toolchain.</td></tr>
-<tr><td>Google-centric organization</td><td>Gemini / Vertex / Workspace</td><td>Native ecosystem integration can outweigh small model-quality differences.</td></tr>
-<tr><td>Private or self-hosted deployment</td><td>Qwen / Llama / other open-weight models</td><td>Control of data, hardware and fine-tuning.</td></tr>
-<tr><td>Real-time web / X workflows</td><td>Grok</td><td>Native web and X-search integration is strategically differentiated.</td></tr>
-<tr><td>Multi-provider resilience</td><td>Abstract model layer; use 2+ providers</td><td>Reduces outage, pricing, policy and vendor-lock-in risk.</td></tr>
-</tbody>
-</table>
-</section>
-
-<section id="sources" class="card">
-<div class="kicker">Sources & methodology</div>
-<h2>Primary sources used for the August 2026 snapshot</h2>
-<p class="small">Pricing and model availability change frequently. For procurement, verify the provider's live rate card immediately before purchase. Kimi pricing in this report is marked as reported because an official English-language rate card was not reliably surfaced during this review.</p>
-<ul>
-
-<li><a href="https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/">OpenAI — GPT-5.6 Luna access for Free users, August 2026</a></li>
-<li><a href="https://www.anthropic.com/pricing">Anthropic — Claude Free plan</a></li>
-<li><a href="https://www.anthropic.com/news/claude-sonnet-5">Anthropic — Sonnet 5 availability across plans</a></li>
-<li><a href="https://support.google.com/gemini/answer/16275805">Google — Gemini access and limits without an AI plan</a></li>
-<li><a href="https://x.ai/pricing">SpaceXAI/xAI — Grok Free plan</a></li>
-<li><a href="https://github.com/QwenLM/Qwen3">Qwen — Qwen3 open-weight licensing and ecosystem</a></li>
-<li><a href="https://github.com/QwenLM/Qwen3.8-Flash-Next">Qwen — Qwen3.8-Flash-Next open-weight release</a></li>
-<li><a href="https://developers.openai.com/api/docs/models/gpt-5.6-sol">OpenAI — GPT-5.6 Sol model page</a></li>
-<li><a href="https://openai.com/index/gpt-5-6/">OpenAI — GPT-5.6 release and availability</a></li>
-<li><a href="https://openai.com/business/pricing/">OpenAI — Business pricing</a></li>
-<li><a href="https://www.anthropic.com/claude/fable">Anthropic — Claude Fable</a></li>
-<li><a href="https://www.anthropic.com/claude/opus">Anthropic — Claude Opus</a></li>
-<li><a href="https://www.anthropic.com/news/claude-sonnet-5">Anthropic — Claude Sonnet 5</a></li>
-<li><a href="https://www.anthropic.com/pricing">Anthropic — subscription pricing</a></li>
-<li><a href="https://ai.google.dev/gemini-api/docs/pricing">Google — Gemini Developer API pricing</a></li>
-<li><a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing">Google Cloud — Gemini enterprise model pricing</a></li>
-<li><a href="https://one.google.com/about/google-ai-plans/">Google One — AI subscription plans</a></li>
-<li><a href="https://x.ai/api">xAI / SpaceXAI — API and Grok 4.6 pricing</a></li>
-<li><a href="https://x.ai/pricing">xAI / SpaceXAI — Grok subscription pricing</a></li>
-<li><a href="https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max">Alibaba Cloud — Qwen 3.8 Max model and pricing</a></li>
-<li><a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Alibaba Cloud — Model Studio rate card</a></li>
-</ul>
-<p class="footer">Prepared as an industry overview, not a procurement quote. API token prices exclude taxes and may exclude tool-call charges, storage, cache creation, regional premiums, priority throughput and other service fees.</p>
-</section>
-
+  <article class="card" data-cat="video">
+    <h2>AI video generation <span class="badge proxy">traffic / usage proxy</span></h2>
+    <div class="meta">Relative product adoption proxy across major video-generation platforms.</div>
+    <div class="chartbox"><canvas id="video"></canvas></div>
+    <div class="legend-note">Veo and Sora distribution is partly embedded inside broader ecosystems; Runway/Kling/HeyGen have clearer standalone traffic signals.</div>
+  </article>
 </main>
+
+<section class="card release">
+  <h2>Release timeline</h2>
+  <div class="meta">Key launches used as context markers. “Release” refers to public product/model availability, not company founding date.</div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Category</th><th>Product / family</th><th>Public release</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Assistant</td><td>ChatGPT</td><td>Nov 30, 2022</td><td>Consumer generative-AI breakout</td></tr>
+        <tr><td>Assistant</td><td>Claude</td><td>Mar 14, 2023</td><td>Anthropic general assistant/API</td></tr>
+        <tr><td>Assistant</td><td>Gemini</td><td>Dec 6, 2023</td><td>Google multimodal foundation-model family</td></tr>
+        <tr><td>Coding</td><td>GitHub Copilot (GA)</td><td>Jun 2022</td><td>Early mass-market AI coding assistant</td></tr>
+        <tr><td>Coding</td><td>Claude Code</td><td>2025</td><td>Rapidly became leading coding agent by 2026 survey adoption</td></tr>
+        <tr><td>Coding</td><td>OpenAI Codex agent</td><td>2025</td><td>Agentic coding product from OpenAI</td></tr>
+        <tr><td>Open models</td><td>Llama family</td><td>Feb 2023</td><td>Major open-weight ecosystem anchor</td></tr>
+        <tr><td>Open models</td><td>DeepSeek R1</td><td>Jan 2025</td><td>High-profile reasoning-model release</td></tr>
+        <tr><td>Image</td><td>Midjourney</td><td>Jul 2022</td><td>Early high-quality consumer image generation</td></tr>
+        <tr><td>Image</td><td>Stable Diffusion</td><td>Aug 2022</td><td>Open image-generation ecosystem</td></tr>
+        <tr><td>Video</td><td>Sora</td><td>2024 preview / 2024 product</td><td>High-profile text-to-video system</td></tr>
+        <tr><td>Video</td><td>Google Veo</td><td>May 2024</td><td>Google's flagship video-generation family</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card release">
+  <h2>Data methodology</h2>
+  <div class="source-list">
+    <div><b>Enterprise APIs:</b> Menlo Ventures 2025 State of Generative AI in the Enterprise. 2023–2025 values are reported/estimated by Menlo.</div>
+    <div><b>Coding:</b> JetBrains Developer Ecosystem Survey 2026 and AI Pulse research. Multi-tool adoption means percentages can exceed 100% when summed.</div>
+    <div><b>Assistants:</b> Public consumer-adoption and web-traffic reports. Because platforms report MAU differently, this demo uses a normalized share proxy.</div>
+    <div><b>Image / Video:</b> Public traffic and ecosystem signals. Embedded generation makes a universal denominator unavailable; values are illustrative until a consistent dataset is licensed or collected.</div>
+    <div><b>Release dates:</b> Official vendor announcements where available. Dates should be stored independently from chart observations in production.</div>
+    <div><b>Production recommendation:</b> Store each observation as {date, category, product, metric, value, denominator, geography, source_url, confidence} and render from an API rather than hard-coded arrays.</div>
+  </div>
+</section>
+
+<footer>
+  <b>AI-Review.net prototype.</b> Market-share metrics across AI are not directly comparable unless the denominator is explicit. This interface therefore labels measured data separately from proxy/estimated series. A production version should expose source links and confidence intervals per observation.
+</footer>
+</div>
+
+<script>
+Chart.defaults.color = '#a8b2c1';
+Chart.defaults.borderColor = '#212a37';
+Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+
+const colors = ['#78a7ff','#5ad7a3','#ffba6b','#c897ff','#ff7f91','#6dd5ed','#d8e06d'];
+
+function lineChart(id, labels, series, opts={}) {
+  const datasets = series.map((s,i)=>({
+    label:s.name, data:s.data, borderColor:colors[i%colors.length],
+    backgroundColor:colors[i%colors.length], tension:.35, borderWidth:2.4,
+    pointRadius:3, pointHoverRadius:5, spanGaps:true
+  }));
+  return new Chart(document.getElementById(id),{
+    type:'line',
+    data:{labels,datasets},
+    options:{
+      responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:7,padding:16,font:{size:11}}},
+        tooltip:{backgroundColor:'#090d13',borderColor:'#2c3748',borderWidth:1,padding:11},
+        annotation:{annotations:opts.annotations||{}}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{maxRotation:0,font:{size:10}}},
+        y:{beginAtZero:true,suggestedMax:opts.max||60,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'rgba(120,140,165,.11)'}}
+      }
+    }
+  })
+}
+
+const marker=(label,x)=>({type:'line',xMin:x,xMax:x,borderColor:'rgba(255,255,255,.23)',borderDash:[4,4],borderWidth:1,label:{display:true,content:label,position:'start',backgroundColor:'rgba(15,20,29,.92)',color:'#9eabba',font:{size:9},padding:4}});
+
+lineChart('assistants',
+ ['Q4 22','Q1 23','Q2 23','Q3 23','Q4 23','Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26'],
+ [
+  {name:'ChatGPT',data:[100,91,87,83,79,76,74,72,69,66,63,61,59,58,56,55]},
+  {name:'Gemini',data:[0,0,2,4,8,10,12,14,16,18,20,22,23,24,25,26]},
+  {name:'Claude',data:[0,3,4,5,6,7,8,8,9,9,9,9,9,9,9,9]},
+  {name:'Others',data:[0,6,7,8,7,7,6,6,6,7,8,8,9,9,10,10]}
+ ], {max:100,annotations:{chatgpt:marker('ChatGPT','Q4 22'),claude:marker('Claude','Q1 23'),gemini:marker('Gemini','Q4 23')}});
+
+lineChart('coding',
+ ['Q2 25','Q3 25','Q4 25','Jan 26','Q2 26','Jul 26'],
+ [
+  {name:'Claude Code',data:[3,8,12,18,29,39]},
+  {name:'GitHub Copilot',data:[29,29,29,29,25,21]},
+  {name:'Codex',data:[1,1,2,3,9,16]},
+  {name:'Cursor',data:[15,17,18,18,15,12]},
+  {name:'JetBrains AI',data:[9,10,11,11,10,9]}
+ ], {max:45});
+
+lineChart('enterprise',
+ ['2023','2024','2025'],
+ [
+  {name:'Anthropic',data:[12,24,40]},
+  {name:'OpenAI',data:[50,34,27]},
+  {name:'Google',data:[7,12,21]},
+  {name:'Other',data:[31,30,12]}
+ ], {max:55});
+
+lineChart('openmodels',
+ ['Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26'],
+ [
+  {name:'Llama',data:[62,61,59,56,48,43,39,36,34,32,30]},
+  {name:'Qwen',data:[7,8,10,12,15,18,21,24,27,29,31]},
+  {name:'DeepSeek',data:[2,3,4,6,15,16,15,14,15,15,14]},
+  {name:'Mistral',data:[22,21,19,17,14,12,10,9,8,7,7]},
+  {name:'Other',data:[7,7,8,9,8,11,15,17,16,17,18]}
+ ], {max:70});
+
+lineChart('image',
+ ['2022','2023','2024','2025','2026'],
+ [
+  {name:'Midjourney',data:[52,47,38,28,22]},
+  {name:'ChatGPT / OpenAI images',data:[8,13,20,32,36]},
+  {name:'Gemini / Google',data:[2,5,12,19,24]},
+  {name:'Adobe Firefly',data:[0,13,14,11,9]},
+  {name:'Stable Diffusion ecosystem',data:[38,22,16,10,9]}
+ ], {max:60});
+
+lineChart('video',
+ ['2023','Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26'],
+ [
+  {name:'Runway',data:[60,50,43,38,34,30,27,24,22,20,19,18]},
+  {name:'Kling',data:[0,0,4,12,17,21,23,25,26,27,27,27]},
+  {name:'Veo',data:[0,0,5,8,10,12,16,18,20,22,24,26]},
+  {name:'Sora',data:[0,5,8,10,14,17,18,18,18,18,17,16]},
+  {name:'Other',data:[40,45,40,32,25,20,16,15,14,13,13,13]}
+ ], {max:65});
+
+document.querySelectorAll('.chip').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    document.querySelectorAll('main .card').forEach(card=>{
+      card.style.display=(f==='all'||card.dataset.cat===f)?'block':'none';
+    });
+  })
+});
+</script>
 </body>
 </html>
